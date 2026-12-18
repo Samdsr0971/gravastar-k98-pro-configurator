@@ -27,7 +27,7 @@ jobs:
         shell: pwsh
         run: |
           pip install --quiet pillow
-          python - <<'PY'
+          @'
           import os
           from PIL import Image
           def ensure(path, size, color=(20,20,20)):
@@ -43,7 +43,7 @@ jobs:
           ensure("web/assets/keyboard-baseplate.png",(1200,400))
           if not os.path.exists("app.ico"):
               Image.new("RGB",(256,256),(195,255,0)).save("app.ico")
-          PY
+          '@ | python -
           New-Item -ItemType Directory -Force web/assets/fonts | Out-Null
           $fonts = @{
             "poppins-400.ttf"="https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Regular.ttf"
@@ -68,6 +68,7 @@ jobs:
           CGO_ENABLED: "0"
         run: |
           go install github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest
+          $env:PATH = "$env:USERPROFILE\go\bin;$env:PATH"
           goversioninfo -64 -icon app.ico -manifest app.manifest -o rsrc_windows_amd64.syso versioninfo.json
           go build -ldflags "-H windowsgui -s -w" -o GravaStar-K98-Pro-Native.exe .
           go build -ldflags "-s -w" -o GravaStar-K98-Pro-Native-Debug.exe .
