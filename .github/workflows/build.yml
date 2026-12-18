@@ -1,0 +1,118 @@
+name: Build and Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Binary embed assets (GIFs/fonts/PNG/ico) are not in the public repo.
+      # Generate valid placeholders so the build succeeds; real assets
+      # committed later are used as-is.
+      - name: Prepare embed assets
+        shell: pwsh
+        run: |
+          pip install --quiet pillow
+          python - <<'PY'
+          import os
+          from PIL import Image
+          def ensure(path, size, color=(20,20,20)):
+              if os.path.exists(path): return
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              Image.new("RGB", size, color).save(path)
+          for n in ["ark-carcha-riding","ark-carcha-night","ark-survivor"]:
+              ensure(f"web/assets/{n}.gif",(428,142))
+          for n in ["preset-1","preset-4"]:
+              ensure(f"web/assets/presets/{n}.gif",(428,142))
+          for n in ["preset-1","preset-2","preset-3","preset-4"]:
+              ensure(f"web/assets/presets/{n}.png",(428,142))
+          ensure("web/assets/keyboard-baseplate.png",(1200,400))
+          if not os.path.exists("app.ico"):
+              Image.new("RGB",(256,256),(195,255,0)).save("app.ico")
+          PY
+          New-Item -ItemType Directory -Force web/assets/fonts | Out-Null
+          $fonts = @{
+            "poppins-400.ttf"="https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Regular.ttf"
+            "poppins-600.ttf"="https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-SemiBold.ttf"
+            "poppins-700.ttf"="https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf"
+            "poppins-800.ttf"="https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf"
+            "vazirmatn-400.ttf"="https://github.com/google/fonts/raw/main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf"
+            "vazirmatn-600.ttf"="https://github.com/google/fonts/raw/main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf"
+            "vazirmatn-700.ttf"="https://github.com/google/fonts/raw/main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf"
+            "vazirmatn-800.ttf"="https://github.com/google/fonts/raw/main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf"
+          }
+          foreach ($k in $fonts.Keys) {
+            $p = "web/assets/fonts/$k"
+            if (-not (Test-Path $p)) { Invoke-WebRequest $fonts[$k] -OutFile $p }
+          }
+
+      - name: Build EXEs
+        shell: pwsh
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: |
+          go install github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest
+          goversioninfo -64 -icon app.ico -manifest app.manifest -o rsrc_windows_amd64.syso versioninfo.json
+          go build -ldflags "-H windowsgui -s -w" -o GravaStar-K98-Pro-Native.exe .
+          go build -ldflags "-s -w" -o GravaStar-K98-Pro-Native-Debug.exe .
+
+      # Sign with repo secret WINDOWS_CERT_PFX_BASE64 (+ WINDOWS_CERT_PASSWORD)
+      # if present; otherwise self-signed certificate (SmartScreen may warn).
+      - name: Sign EXEs
+        shell: pwsh
+        env:
+          PFX_B64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          PFX_PASS: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          $signtool = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1).FullName
+          if ($env:PFX_B64) {
+            [IO.File]::WriteAllBytes("cert.pfx",[Convert]::FromBase64String($env:PFX_B64))
+            foreach ($f in "GravaStar-K98-Pro-Native.exe","GravaStar-K98-Pro-Native-Debug.exe") {
+              & $signtool sign /f cert.pfx /p $env:PFX_PASS /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $f
+            }
+            Remove-Item cert.pfx
+          } else {
+            $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=Reza (Samdsr0971) Code Signing" -CertStoreLocation Cert:\CurrentUser\My -HashAlgorithm SHA256 -NotAfter (Get-Date).AddYears(10)
+            foreach ($f in "GravaStar-K98-Pro-Native.exe","GravaStar-K98-Pro-Native-Debug.exe") {
+              Set-AuthenticodeSignature -FilePath $f -Certificate $cert -TimestampServer "http://timestamp.digicert.com" -HashAlgorithm SHA256 | Out-Null
+            }
+            Export-Certificate -Cert $cert -FilePath codesign-public.cer | Out-Null
+          }
+
+      - name: Package zip
+        shell: pwsh
+        run: Compress-Archive -Path GravaStar-K98-Pro-Native.exe,GravaStar-K98-Pro-Native-Debug.exe,README.md -DestinationPath gravastar-native-app.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gravastar-k98-pro
+          path: |
+            GravaStar-K98-Pro-Native.exe
+            GravaStar-K98-Pro-Native-Debug.exe
+            gravastar-native-app.zip
+
+      - name: Publish Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            GravaStar-K98-Pro-Native.exe
+            GravaStar-K98-Pro-Native-Debug.exe
+            gravastar-native-app.zip
+          generate_release_notes: true
