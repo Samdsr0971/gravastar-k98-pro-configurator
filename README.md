@@ -1,3 +1,9 @@
+## v1.3.5 — دیزاین فابریک Lighting / Factory Lighting design
+
+فقط صفحه‌ی Lighting طبق دموی تأییدشده و عکس‌های سایت اصلی شد: پنل و کارت‌های تیره با حاشیه‌ی کم‌رنگ، سبز لایمویی سایت، سه کارت Lighting Effect / Lighting Settings / Color Settings، کاشی‌های افکت با شکلک فابریک هر افکت، رفت‌وبرگشت Key Backlight و Side Light، و کم‌رنگ شدن بخش رنگ در Side Light وقتی Random Color Shift روشن است. بقیه‌ی بخش‌ها دست نخورده‌اند. تست روی کیبورد رضا هنوز لازم است.
+
+Only the Lighting page now follows the approved demo and the original site's screenshots: dark panel/cards with subtle borders, site lime, the three Lighting Effect / Lighting Settings / Color Settings cards, effect tiles with each effect's factory icon, Key Backlight / Side Light switching both ways, and the colour card dimming in Side Light while Random Color Shift is on. Every other section is untouched. Reza's keyboard test is still needed.
+
 ## v1.3.4 — ثابت ماندن باکس Basic در Key Remapping / Steady Basic box in Key Remapping
 
 در Key Remapping > Basic با انتخاب هر کلید باکس پایین می‌افتاد؛ پنل از فضای باقی‌مانده زیر کیبورد بلندتر بود و صفحه اسکرول می‌گرفت. حالا ارتفاع واقعی پنل در اندازه کیبورد حساب می‌شود و شش ردیف Basic ارتفاع ثابت دارند تا باکس هنگام انتخاب جابه‌جا نشود. تست روی کیبورد رضا هنوز لازم است.
