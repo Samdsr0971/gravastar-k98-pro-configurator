@@ -1,3 +1,9 @@
+## v1.3.6 — دیزاین شیک Key Remapping / Chic Key Remapping design
+
+فقط صفحه‌ی Key Remapping طبق Prototype 4 تأییدشده‌ی رضا شد: پس‌زمینه‌ی تیره با نور سبز ملایم بالا، منوی کنار وصل با آیتم فعال گرد و سبز لایمویی، تب‌های Basic تا Combos و دکمه‌های Win/Mac و لایه‌ها و Reset به شکل قرصی، جستجوی گرد، پنل شیشه‌ای با گوشه‌های گرد و کلیدهای پالت گرد که کلید انتخاب‌شده نور سبز دارد. چیدمان مرتب ماشین‌حساب و ناوبری و ارتفاع ثابت باکس Basic حفظ شد و بقیه‌ی بخش‌ها دست نخورده‌اند. تست روی کیبورد رضا هنوز لازم است؛ ادامه‌ی کار فردا با رضا.
+
+Only the Key Remapping page now follows Reza's approved Prototype 4: dark background with a soft green glow at the top, the attached side menu with a rounded lime active item, pill-shaped Basic-to-Combos tabs plus Win/Mac, layer and Reset buttons, a rounded search box, a glassy rounded panel, and rounded palette keys with a green glow on the selected key. The tidy numpad/navigation layout and the fixed Basic box height are kept, and every other section is untouched. Reza's keyboard test is still needed; work continues with Reza tomorrow.
+
 ## v1.3.5 — دیزاین فابریک Lighting / Factory Lighting design
 
 فقط صفحه‌ی Lighting طبق دموی تأییدشده و عکس‌های سایت اصلی شد: پنل و کارت‌های تیره با حاشیه‌ی کم‌رنگ، سبز لایمویی سایت، سه کارت Lighting Effect / Lighting Settings / Color Settings، کاشی‌های افکت با شکلک فابریک هر افکت، رفت‌وبرگشت Key Backlight و Side Light، و کم‌رنگ شدن بخش رنگ در Side Light وقتی Random Color Shift روشن است. بقیه‌ی بخش‌ها دست نخورده‌اند. تست روی کیبورد رضا هنوز لازم است.

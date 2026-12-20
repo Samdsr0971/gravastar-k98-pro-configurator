@@ -644,6 +644,40 @@ body[data-page="lighting"] #pages{padding:0 26px 14px}
 #page-lighting .colorCard.dim .colorGrid{opacity:.38;filter:saturate(.35);pointer-events:none}
 @media(max-width:1240px){#page-lighting .lightCols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:860px){#page-lighting .lightCols{grid-template-columns:minmax(0,1fr)}#page-lighting .card{min-height:0}}
+
+/* v1.3.6: Key Remapping chic modern design from approved prototype 4.
+   Scoped to the remap page only; every other section is untouched. */
+body[data-page="remap"]{background:#101314}
+body[data-page="remap"] #main{background:radial-gradient(1200px 600px at 50% 0%,#243016 0%,#101314 55%)}
+body[data-page="remap"] #sidebar{background:#1a1f22;border-right-color:#272e33}
+body[data-page="remap"] #profileSel{border-radius:12px;background:#101314;color:#c3ff00}
+body[data-page="remap"] .menuItem{border-radius:12px}
+body[data-page="remap"] .menuItem:hover{background:#232a2e}
+body[data-page="remap"] .menuItem.active{background:#c3ff00;color:#000;box-shadow:0 0 18px rgba(195,255,0,.35)}
+body[data-page="remap"] #kbStage{filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+body[data-page="remap"] #tabsBar .seg{background:#232a2e;border-radius:999px;padding:4px;gap:2px;overflow:visible}
+body[data-page="remap"] #tabsBar .seg button{border-radius:999px;padding:8px 20px;color:#a6a9a8}
+body[data-page="remap"] #osSeg button.active{background:#c3ff00;color:#000}
+body[data-page="remap"] #layerSeg button:first-child,body[data-page="remap"] #layerSeg button:last-child{border-radius:999px}
+body[data-page="remap"] #layerSeg button.active{background:#000;color:#e8e8e8}
+body[data-page="remap"] #tabsBar .btn{background:#232a2e;color:#e8e8e8;border-radius:999px;padding:10px 22px}
+body[data-page="remap"] #tabsBar .btn:hover{background:#2b3439}
+body[data-page="remap"] #tabsBar .btn:disabled{color:#6f777b}
+#page-remap .card{background:rgba(26,31,34,.92);border:1px solid #272e33;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:24px 28px 20px}
+#page-remap #palSeg{background:transparent;padding:0;gap:6px}
+#page-remap #palSeg button{height:44px;padding:0 30px;border-radius:999px;background:#232a2e;color:#e8e8e8;font-size:16px}
+#page-remap #palSeg button:hover{background:#2b3439}
+#page-remap #palSeg button.active{background:#c3ff00;color:#000;font-weight:600}
+#page-remap .helpDot{color:#a6a9a8}
+#page-remap #palSearch{width:265px;height:42px;border-radius:999px;background:#101314;border:1px solid #3d464d;color:#e8e8e8;padding:0 18px;font-size:15px}
+#page-remap #palSearch::placeholder{color:#a6a9a8}
+#page-remap #palSearch:focus{outline:0;border-color:#c3ff00}
+#page-remap .palette .pkey{background:#14181a;border:1px solid #3d464d;border-radius:10px;color:#e8e8e8}
+#page-remap .palette .pkey:hover{border-color:#a6a9a8}
+#page-remap .palette .pkey.sel{background:#1d2605;border:2px solid #c3ff00;color:#c3ff00;font-weight:500;box-shadow:0 0 16px rgba(195,255,0,.55)}
+#page-remap .palette.controlsGrid .pkey.sel{background:#1d2605;color:#c3ff00}
+#page-remap .comboPresets .pkey{border-radius:10px}
+@media(max-width:860px){#page-remap #palSeg button{padding:0 14px}#page-remap #palSearch{width:150px}}
 </style></head><body>
 <aside id="sidebar">
  <div class="brand"><img id="brandLogo" alt=""><span>GravaStar</span></div>
