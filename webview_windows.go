@@ -707,6 +707,7 @@ type dispatchPayload struct {
 	Speed      int          `json:"speed"`
 	Sync       bool         `json:"sync"`
 	Random     bool         `json:"random"`
+	SideRandom bool         `json:"sideRandom"`
 	Live       bool         `json:"live"`
 	Final      bool         `json:"final"`
 	Layer      int          `json:"layer"`
@@ -840,7 +841,7 @@ func (a *app) dispatch(action, payload string) string {
 			// Software effect ids (99-143) are not native modes;
 			// map them per zone (and to the side zone when Sync
 			// is on) instead of failing validation.
-			a.applySoftwareEffect(p.Mode, p.Zone, p.Bright, p.Speed, p.Sync)
+			a.applySoftwareEffect(p.Mode, p.Zone, p.Bright, p.Speed, p.Sync, [3]int{p.R, p.G, p.B}, p.Random, p.SideRandom)
 			break
 		}
 		if a.conn != nil {
@@ -992,9 +993,12 @@ func (a *app) dispatch(action, payload string) string {
 		// Side Light Sync could never be turned on with a
 		// Redragon/Epo/Light Dance effect selected.
 		a.lightZone, a.effectMode = p.Zone, p.Mode
+		a.lightRGB = [3]int{p.R, p.G, p.B}
 		a.brightPct, a.speedPct = p.Bright, p.Speed
-		a.syncSide = p.Sync
-		a.applySoftwareEffect(p.Mode, p.Zone, p.Bright, p.Speed, p.Sync)
+		a.syncSide, a.randomColor = p.Sync, p.Random
+		a.storeLightingSettings(p.Zone, lightingSettings{Mode: p.Mode, RGB: a.lightRGB,
+			BrightPct: p.Bright, SpeedPct: p.Speed, Random: p.Random})
+		a.applySoftwareEffect(p.Mode, p.Zone, p.Bright, p.Speed, p.Sync, a.lightRGB, p.Random, p.SideRandom)
 	case "factoryReset":
 		a.runAsync(func() error {
 			conn, err := a.requireConn()
@@ -1309,23 +1313,27 @@ func displayLibraryDir() string {
 // closest native effect and writes it; with Side Light Sync on from
 // the key zone, the side zone gets its own mapped native mode too
 // (e.g. 115 -> keys mode 13, side mode 1), never the raw id.
-func (a *app) applySoftwareEffect(mode, zone, bright, speed int, syncSide bool) {
+// rgb/random are the Lighting Settings of the originating zone;
+// sideRandom is the Side Light zone's own Random Color Shift, kept
+// independent under Sync like the site. Redragon effects stay in
+// the chosen single colour until their zone's Random is on.
+func (a *app) applySoftwareEffect(mode, zone, bright, speed int, syncSide bool, rgb [3]int, random, sideRandom bool) {
 	a.syncSide = syncSide
 	a.runAsync(func() error {
 		conn, err := a.requireConn()
 		if err != nil {
 			return err
 		}
-		rec, err := softwareEffectNative(mode, zone, bright, speed)
+		rec, err := softwareEffectNative(mode, zone, bright, speed, rgb, random)
 		if err != nil {
 			return err
 		}
-		a.logf("Software effect %d -> native zone %d mode %d", mode, zone, rec.Mode)
+		a.logf("Software effect %d -> native zone %d mode %d rgb=%v random=%v", mode, zone, rec.Mode, rec.RGB, random)
 		if err := a.writeLightingZone(conn, zone, rec); err != nil {
 			return err
 		}
 		if syncSide && zone == 1 {
-			side, err := softwareEffectNative(mode, 6, bright, speed)
+			side, err := softwareEffectNative(mode, 6, bright, speed, rgb, sideRandom)
 			if err != nil {
 				return err
 			}

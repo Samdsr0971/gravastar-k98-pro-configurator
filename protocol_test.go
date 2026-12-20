@@ -490,26 +490,54 @@ func TestTransportSelector(t *testing.T) {
 }
 
 func TestSoftwareEffectNative(t *testing.T) {
+	chosen := [3]int{10, 200, 90}
 	for id := range softwareEffectMap {
 		for _, zone := range []int{1, 6} {
-			rec, err := softwareEffectNative(id, zone, 50, 50)
-			if err != nil {
-				t.Fatalf("effect %d zone %d: %v", id, zone, err)
-			}
-			if zone == 6 && rec.Mode > 5 {
-				t.Fatalf("effect %d side mode %d out of side enum", id, rec.Mode)
+			for _, random := range []bool{false, true} {
+				rec, err := softwareEffectNative(id, zone, 50, 50, chosen, random)
+				if err != nil {
+					t.Fatalf("effect %d zone %d random %v: %v", id, zone, random, err)
+				}
+				if zone == 6 && rec.Mode > 5 {
+					t.Fatalf("effect %d side mode %d out of side enum", id, rec.Mode)
+				}
+				if isRedragonEffect(id) && rec.RGB != chosen {
+					t.Fatalf("Redragon effect %d zone %d must use chosen colour, got %v", id, zone, rec.RGB)
+				}
+				if isRedragonEffect(id) && !random && rec.Mix != 0 {
+					t.Fatalf("Redragon effect %d zone %d single-colour must have mix 0, got %d", id, zone, rec.Mix)
+				}
 			}
 		}
 	}
 	// Reza's log: effect 115 with Side Light Sync errored as a raw
-	// native mode; it must map to keys 13 / side 1.
-	if rec, err := softwareEffectNative(115, 1, 50, 50); err != nil || rec.Mode != 10 {
-		t.Fatalf("effect 115 keys: mode %d err %v", rec.Mode, err)
+	// native mode; with Random on it maps to keys 10 / side 1.
+	if rec, err := softwareEffectNative(115, 1, 50, 50, chosen, true); err != nil || rec.Mode != 10 {
+		t.Fatalf("effect 115 keys random: mode %d err %v", rec.Mode, err)
 	}
-	if rec, err := softwareEffectNative(115, 6, 50, 50); err != nil || rec.Mode != 1 {
-		t.Fatalf("effect 115 side: mode %d err %v", rec.Mode, err)
+	if rec, err := softwareEffectNative(115, 6, 50, 50, chosen, true); err != nil || rec.Mode != 1 {
+		t.Fatalf("effect 115 side random: mode %d err %v", rec.Mode, err)
 	}
-	if _, err := softwareEffectNative(999, 1, 50, 50); err == nil {
+	// Single-colour (Random off): rainbow modes become single-colour
+	// modes in the chosen colour, both zones.
+	if rec, _ := softwareEffectNative(115, 1, 50, 50, chosen, false); rec.Mode != 14 || rec.Mix != 0 || rec.RGB != chosen {
+		t.Fatalf("effect 115 keys single: %+v", rec)
+	}
+	if rec, _ := softwareEffectNative(115, 6, 50, 50, chosen, false); rec.Mode != 5 || rec.Mix != 0 || rec.RGB != chosen {
+		t.Fatalf("effect 115 side single: %+v", rec)
+	}
+	// Spectrum Cycle (125 -> Dream Rainbow) single-colour = Breathing
+	// in the chosen colour; Random on keeps Dream Rainbow.
+	if rec, _ := softwareEffectNative(125, 1, 100, 25, chosen, false); rec.Mode != 2 || rec.Brightness != 20 || rec.Speed != 1 {
+		t.Fatalf("effect 125 single/bright/speed: %+v", rec)
+	}
+	if rec, _ := softwareEffectNative(125, 6, 100, 100, chosen, false); rec.Mode != 4 || rec.Brightness != 4 || rec.Speed != 4 {
+		t.Fatalf("effect 125 side single/bright/speed: %+v", rec)
+	}
+	if rec, _ := softwareEffectNative(125, 1, 50, 50, chosen, true); rec.Mode != 3 {
+		t.Fatalf("effect 125 random must stay colourful: %+v", rec)
+	}
+	if _, err := softwareEffectNative(999, 1, 50, 50, chosen, false); err == nil {
 		t.Fatal("unknown software effect accepted")
 	}
 }

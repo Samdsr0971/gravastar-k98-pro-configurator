@@ -1,3 +1,9 @@
+## v1.3.3 — افکت‌های Redragon تک‌رنگ / Single-colour Redragon effects
+
+افکت‌های Redragon حالا تک‌رنگ‌اند و با رنگ انتخاب‌شده در Lighting Settings (انتخاب‌گر رنگ، HEX/RGB، پریست‌ها) اجرا می‌شوند؛ روشنایی و سرعت هم از همان تنظیمات تغییر می‌کنند. فقط با روشن‌کردن Random Color Shift رنگی/تصادفی می‌شوند. این رفتار برای هر دو زون (Key Backlight و Side Light) و با Side Light Sync هم اعمال می‌شود؛ Random هر زون مستقل می‌ماند.
+
+Redragon effects are now single-colour, using the colour chosen in Lighting Settings (picker, HEX/RGB, presets), with brightness/speed from the same settings. They only become colourful/random when Random Color Shift is on. This applies to both zones and under Side Light Sync, with each zone's Random staying independent.
+
 ## v1.3.2 — نورپردازی Redragon K736 PRO / Redragon K736 PRO lighting
 
 - **فارسی:** برنامه‌ی رسمی Redragon K736-PRO-M نسخه‌ی 2.1.91 دانلود و فقط به‌صورت ایستا بررسی شد (اجرا نشد). همه‌ی افکت‌های استخراج‌شده از برنامه و دفترچه جای Dragon قدیمی نشستند و هیچ Dragon مستقلی نماند: Drift، Waves Ripple، Stars Twinkle، Peaks Rising، Sine Wave، Caispring Surging، Snow، Flowers Blooming، Laser، Peak Turn، Inclined Rain، Through the Snow، Emerge Endlessly، Always On، Dynamic Breathing، Spectrum Cycle، Steady Stream، Shadowing، Colorful Vertical & Horizontal، Write، Wave، Reactive و افکت‌های عمومی داخل برنامه (Breath تا Light Train) در هر دو زون کلید و نور کناری. روشنایی و سرعت Redragon پنج‌سطحی شدند. افکت‌ها به نزدیک‌ترین حالت بومی GravaStar نگاشت شده‌اند، نه فریم‌ویر Redragon؛ تست روی کیبورد رضا لازم است.

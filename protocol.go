@@ -500,9 +500,57 @@ func hsvRGB(hue float64) [3]int {
 	return [3]int{int(r*255 + .5), int(g*255 + .5), int(b*255 + .5)}
 }
 
+// isRedragonEffect reports whether a software effect id belongs to
+// the Redragon K736 PRO set (110-129 and 140-166; 99-109 is Light
+// Dance and 130-139 is Epo).
+func isRedragonEffect(id int) bool {
+	return (id >= 110 && id < 130) || (id >= 140 && id <= 166)
+}
+
+// singleColorNativeMode maps an inherently rainbow native mode to
+// the closest animated mode that honours one user colour, so a
+// Redragon effect stays single-colour until Random Color Shift is
+// turned on (Reza's request). Modes that already use the user
+// colour pass through unchanged.
+func singleColorNativeMode(mode, zone int) int {
+	if zone == 6 {
+		switch mode {
+		case 1: // Endless Flow (rainbow gradient) -> Marquee chase
+			return 5
+		case 2: // Dream Rainbow (hue cycle) -> Breathing
+			return 4
+		}
+		return mode
+	}
+	switch mode {
+	case 3: // Dream Rainbow -> Breathing
+		return 2
+	case 6: // Rainbow Wheel -> Ripple
+		return 7
+	case 10: // Endless Flow -> Left-Right Scan
+		return 14
+	case 11: // Drifting Waves (hue drift) -> Sine Wave
+		return 13
+	case 15: // Spinning Windmill -> Left-Right Scan
+		return 14
+	case 16: // Rainbow Waterfall -> Walking in Rain
+		return 5
+	case 17: // Blossom (pink cycle) -> Starry Night
+		return 8
+	case 18: // Spinning Storm -> Left-Right Scan
+		return 14
+	}
+	return mode
+}
+
 // softwareEffectNative converts a software effect id to the native
-// lighting record written to the given zone.
-func softwareEffectNative(id, zone, brightPct, speedPct int) (lightingRecord, error) {
+// lighting record written to the given zone. Redragon effects are
+// single-colour: they use the colour chosen in Lighting Settings
+// (rgb) with mix=0, and only Random Color Shift (random=true)
+// switches them to the colourful palette/original rainbow mode.
+// Brightness and speed percentages always apply. Other software
+// effects (Light Dance/Epo) keep their representative hue.
+func softwareEffectNative(id, zone, brightPct, speedPct int, rgb [3]int, random bool) (lightingRecord, error) {
 	m, ok := softwareEffectMap[id]
 	if !ok {
 		return lightingRecord{}, fmt.Errorf("unknown software effect %d", id)
@@ -514,8 +562,21 @@ func softwareEffectNative(id, zone, brightPct, speedPct int) (lightingRecord, er
 	} else if zone != 1 {
 		return lightingRecord{}, fmt.Errorf("unsupported lighting zone %d", zone)
 	}
-	rec := lightingRecord{Mode: mode, Mix: lightingMixFor(mode, zone == 1, zone),
-		RGB: hsvRGB(float64(m[2])), Brightness: pctToStep(brightPct, maxBright),
-		Speed: pctToStep(speedPct, 4)}
+	var rec lightingRecord
+	if isRedragonEffect(id) {
+		if random {
+			// Colourful: original mapped mode + random palette
+			// (rainbow modes keep mix=0 via lightingMixFor, they
+			// are colourful by themselves).
+			rec = lightingRecord{Mode: mode, Mix: lightingMixFor(mode, true, zone), RGB: rgb}
+		} else {
+			rec = lightingRecord{Mode: singleColorNativeMode(mode, zone), Mix: 0, RGB: rgb}
+		}
+	} else {
+		rec = lightingRecord{Mode: mode, Mix: lightingMixFor(mode, zone == 1, zone),
+			RGB: hsvRGB(float64(m[2]))}
+	}
+	rec.Brightness = pctToStep(brightPct, maxBright)
+	rec.Speed = pctToStep(speedPct, 4)
 	return rec, validateLighting(rec, zone, false)
 }
