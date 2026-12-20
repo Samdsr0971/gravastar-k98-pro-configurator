@@ -1015,10 +1015,9 @@ function sideModeForMainJS(mode){ // mirror of Go sideModeForMain
 function randomDisabledJS(mode,zone){ // site: Random forced off here
  return zone===6?false:[3,15,16,19].includes(mode)} // Reza: Random stays enabled in Side Light
 const SW_FX_MAP={99:[3,2,0],100:[10,1,0],101:[2,4,0],102:[4,5,45],103:[11,4,200],
- 110:[1,3,300],111:[8,5,240],112:[14,1,140],113:[3,2,140],114:[8,5,20],
- 115:[13,1,280],116:[16,5,180],117:[14,3,0],118:[10,1,200],119:[7,4,210],
- 120:[6,2,0],121:[1,3,45],122:[10,1,120],123:[5,4,210],124:[14,1,160],
- 125:[17,2,320],130:[15,5,0],131:[4,5,30],132:[10,1,190],133:[8,5,240],
+ 110:[11,4,200],111:[7,4,210],112:[8,5,240],113:[14,1,140],114:[13,1,280],
+ 115:[10,1,0],116:[9,4,200],117:[17,2,320],118:[4,3,0],119:[15,5,0],
+ 120:[5,4,210],121:[9,5,220],122:[16,5,180],123:[1,3,0],124:[2,4,280],125:[3,2,0],130:[15,5,0],131:[4,5,30],132:[10,1,190],133:[8,5,240],
  134:[9,4,200],135:[14,1,0],136:[6,2,0],137:[11,4,190],140:[7,1,200],
  141:[4,3,0],142:[2,4,280],143:[7,4,210]};
 function previewState(st,zone){
@@ -1175,26 +1174,24 @@ function renderLighting(){
      {mode:101,name:lang?'Heartbeat':'ضربان قلب',icon:'target'},
      {mode:102,name:lang?'Strobe':'چشمک‌زن',icon:'bolt'},
      {mode:103,name:lang?'Colour Fade':'محو رنگی',icon:'drift'});
-   tiles.push({mode:110,name:lang?'Dragon Neon':'دراگون نئون',icon:'bolt'},
-     {mode:111,name:lang?'Dragon Twinkle':'دراگون چشمک ستاره‌ای',icon:'stars'},
-     {mode:112,name:lang?'Dragon Radar':'دراگون رادار',icon:'target'},
-     {mode:113,name:lang?'Dragon Aurora':'دراگون شفق قطبی',icon:'drift'},
-     {mode:114,name:lang?'Dragon Fireworks':'دراگون آتش‌بازی',icon:'snow'},
-     {mode:115,name:lang?'Dragon Musical Rhythm':'دراگون ریتم موزیک',icon:'sine'},
-     {mode:116,name:lang?'Dragon Striation':'دراگون خط‌خطی',icon:'scan'},
-     {mode:117,name:lang?'Dragon Cross':'دراگون صلیبی',icon:'wheel'});
-   tiles.push({mode:118,name:lang?'Dragon Wave':'دراگون موج',icon:'flow'},
-     {mode:119,name:lang?'Dragon Ripple':'دراگون موج آب',icon:'ripple'},
-     {mode:120,name:lang?'Dragon Spectrum':'دراگون طیف رنگی',icon:'rainbow'},
-     {mode:121,name:lang?'Dragon Blink':'دراگون چشمک',icon:'bolt'},
-     {mode:122,name:lang?'Dragon Snake':'دراگون مار',icon:'sine'},
-     {mode:123,name:lang?'Dragon Raindrops':'دراگون قطره باران',icon:'rain'},
-     {mode:124,name:lang?'Dragon Sweep':'دراگون جاروب',icon:'scan'},
-     {mode:125,name:lang?'Dragon Flowers':'دراگون گل‌ها',icon:'blossom'});
-   tiles.push({mode:140,name:lang?'Dragon Auto Ripple':'دراگون موج خودکار',icon:'ripple'},
-     {mode:141,name:lang?'Dragon Reactive':'دراگون واکنشی',icon:'bolt'},
-     {mode:142,name:lang?'Dragon Breath':'دراگون تنفس',icon:'target'},
-     {mode:143,name:lang?'Dragon Water Ripple':'دراگون موج آب',icon:'target'});
+   tiles.push({mode:110,name:lang?'Redragon Drifting':'رددراگون شناور',icon:'drift'},
+     {mode:111,name:lang?'Redragon Rippling':'رددراگون موج آب',icon:'ripple'},
+     {mode:112,name:lang?'Redragon Stars':'رددراگون ستاره‌ها',icon:'stars'},
+     {mode:113,name:lang?'Redragon Mountains & Peaks':'رددراگون کوه و قله',icon:'scan'},
+     {mode:114,name:lang?'Redragon Sine Waves':'رددراگون موج سینوسی',icon:'sine'},
+     {mode:115,name:lang?'Redragon Colorful Springs':'رددراگون چشمه رنگی',icon:'flow'},
+     {mode:116,name:lang?'Redragon Snow':'رددراگون برف',icon:'snow'},
+     {mode:117,name:lang?'Redragon Blooming Flowers':'رددراگون گل‌های شکوفا',icon:'blossom'},
+     {mode:118,name:lang?'Redragon Ready to Go':'رددراگون آماده حرکت',icon:'bolt'},
+     {mode:119,name:lang?'Redragon Turning Around':'رددراگون چرخش',icon:'windmill'},
+     {mode:120,name:lang?'Redragon Drizzling Wind':'رددراگون باد بارانی',icon:'rain'},
+     {mode:121,name:lang?'Redragon Snowy Sky':'رددراگون آسمان برفی',icon:'snow'},
+     {mode:122,name:lang?'Redragon Meteors':'رددراگون شهاب‌ها',icon:'scan'},
+     {mode:123,name:lang?'Redragon Always On':'رددراگون همیشه روشن',icon:'bell'},
+     {mode:124,name:lang?'Redragon Dynamic Breathing':'رددراگون تنفس پویا',icon:'target'},
+     {mode:125,name:lang?'Redragon Spectrum Cycle':'رددراگون چرخه طیف',icon:'rainbow'},
+     {mode:140,name:lang?'Redragon Wave':'رددراگون موج',icon:'flow'},
+     {mode:141,name:lang?'Redragon Reactive':'رددراگون واکنشی',icon:'bolt'});
    tiles.push({mode:130,name:lang?'Epo Pinwheel':'اپو فرفره',icon:'windmill'},
      {mode:131,name:lang?'Epo Burst':'اپو انفجار نور',icon:'bolt'},
      {mode:132,name:lang?'Epo River':'اپو رودخانه',icon:'flow'},
@@ -1212,26 +1209,24 @@ function renderLighting(){
    // Rainbow Waterfall, Blossom, Spinning Storm.
    const icons=['power','sliders','bell','target','rainbow','bolt','rain','wheel','ripple','stars','snow','flow','drift','shadow','sine','scan','windmill','waterfall','blossom','storm'];
    tiles=ST.effectOrder.map((mode,i)=>({mode,name:names[i],icon:icons[i]}));tiles.push({mode:99,name:lang?'Light Dance':'رقص نور',icon:'stars'});
-   tiles.push({mode:110,name:lang?'Dragon Neon':'دراگون نئون',icon:'bolt'},
-     {mode:111,name:lang?'Dragon Twinkle':'دراگون چشمک ستاره‌ای',icon:'stars'},
-     {mode:112,name:lang?'Dragon Radar':'دراگون رادار',icon:'target'},
-     {mode:113,name:lang?'Dragon Aurora':'دراگون شفق قطبی',icon:'drift'},
-     {mode:114,name:lang?'Dragon Fireworks':'دراگون آتش‌بازی',icon:'snow'},
-     {mode:115,name:lang?'Dragon Musical Rhythm':'دراگون ریتم موزیک',icon:'sine'},
-     {mode:116,name:lang?'Dragon Striation':'دراگون خط‌خطی',icon:'scan'},
-     {mode:117,name:lang?'Dragon Cross':'دراگون صلیبی',icon:'wheel'});
-   tiles.push({mode:118,name:lang?'Dragon Wave':'دراگون موج',icon:'flow'},
-     {mode:119,name:lang?'Dragon Ripple':'دراگون موج آب',icon:'ripple'},
-     {mode:120,name:lang?'Dragon Spectrum':'دراگون طیف رنگی',icon:'rainbow'},
-     {mode:121,name:lang?'Dragon Blink':'دراگون چشمک',icon:'bolt'},
-     {mode:122,name:lang?'Dragon Snake':'دراگون مار',icon:'sine'},
-     {mode:123,name:lang?'Dragon Raindrops':'دراگون قطره باران',icon:'rain'},
-     {mode:124,name:lang?'Dragon Sweep':'دراگون جاروب',icon:'scan'},
-     {mode:125,name:lang?'Dragon Flowers':'دراگون گل‌ها',icon:'blossom'});
-   tiles.push({mode:140,name:lang?'Dragon Auto Ripple':'دراگون موج خودکار',icon:'ripple'},
-     {mode:141,name:lang?'Dragon Reactive':'دراگون واکنشی',icon:'bolt'},
-     {mode:142,name:lang?'Dragon Breath':'دراگون تنفس',icon:'target'},
-     {mode:143,name:lang?'Dragon Water Ripple':'دراگون موج آب',icon:'target'});
+   tiles.push({mode:110,name:lang?'Redragon Drifting':'رددراگون شناور',icon:'drift'},
+     {mode:111,name:lang?'Redragon Rippling':'رددراگون موج آب',icon:'ripple'},
+     {mode:112,name:lang?'Redragon Stars':'رددراگون ستاره‌ها',icon:'stars'},
+     {mode:113,name:lang?'Redragon Mountains & Peaks':'رددراگون کوه و قله',icon:'scan'},
+     {mode:114,name:lang?'Redragon Sine Waves':'رددراگون موج سینوسی',icon:'sine'},
+     {mode:115,name:lang?'Redragon Colorful Springs':'رددراگون چشمه رنگی',icon:'flow'},
+     {mode:116,name:lang?'Redragon Snow':'رددراگون برف',icon:'snow'},
+     {mode:117,name:lang?'Redragon Blooming Flowers':'رددراگون گل‌های شکوفا',icon:'blossom'},
+     {mode:118,name:lang?'Redragon Ready to Go':'رددراگون آماده حرکت',icon:'bolt'},
+     {mode:119,name:lang?'Redragon Turning Around':'رددراگون چرخش',icon:'windmill'},
+     {mode:120,name:lang?'Redragon Drizzling Wind':'رددراگون باد بارانی',icon:'rain'},
+     {mode:121,name:lang?'Redragon Snowy Sky':'رددراگون آسمان برفی',icon:'snow'},
+     {mode:122,name:lang?'Redragon Meteors':'رددراگون شهاب‌ها',icon:'scan'},
+     {mode:123,name:lang?'Redragon Always On':'رددراگون همیشه روشن',icon:'bell'},
+     {mode:124,name:lang?'Redragon Dynamic Breathing':'رددراگون تنفس پویا',icon:'target'},
+     {mode:125,name:lang?'Redragon Spectrum Cycle':'رددراگون چرخه طیف',icon:'rainbow'},
+     {mode:140,name:lang?'Redragon Wave':'رددراگون موج',icon:'flow'},
+     {mode:141,name:lang?'Redragon Reactive':'رددراگون واکنشی',icon:'bolt'});
    tiles.push({mode:130,name:lang?'Epo Pinwheel':'اپو فرفره',icon:'windmill'},
      {mode:131,name:lang?'Epo Burst':'اپو انفجار نور',icon:'bolt'},
      {mode:132,name:lang?'Epo River':'اپو رودخانه',icon:'flow'},
@@ -1241,12 +1236,12 @@ function renderLighting(){
      {mode:136,name:lang?'Epo Cycling':'اپو چرخه رنگ',icon:'wheel'},
      {mode:137,name:lang?'Epo Tide':'اپو جزر و مد',icon:'drift'});
  }
- const brands=lang?[['all','All Effects'],['grava','GravaStar'],['dance','Light Dance'],['dragon','Dragon'],['epo','Epo']]
-   :[['all','همه افکت‌ها'],['grava','GravaStar'],['dance','رقص نور'],['dragon','دراگون'],['epo','اپو']];
+ const brands=lang?[['all','All Effects'],['grava','GravaStar'],['dance','Light Dance'],['redragon','Redragon'],['epo','Epo']]
+   :[['all','همه افکت‌ها'],['grava','GravaStar'],['dance','رقص نور'],['redragon','رددراگون'],['epo','اپو']];
  const sel=$('fxBrand');
  if(sel){sel.innerHTML=brands.map(b=>`<option value="${b[0]}" ${fxBrand===b[0]?'selected':''}>${b[1]}</option>`).join('');
   sel.onchange=()=>{fxBrand=sel.value;renderLighting()}}
- const inBrand=m=>fxBrand==='all'||(fxBrand==='grava'&&m<99)||(fxBrand==='dance'&&m>=99&&m<110)||(fxBrand==='dragon'&&((m>=110&&m<130)||m>=140))||(fxBrand==='epo'&&m>=130&&m<140);
+ const inBrand=m=>fxBrand==='all'||(fxBrand==='grava'&&m<99)||(fxBrand==='dance'&&m>=99&&m<110)||(fxBrand==='redragon'&&((m>=110&&m<130)||m>=140))||(fxBrand==='epo'&&m>=130&&m<140);
  tiles=tiles.filter(x=>inBrand(x.mode));
  $('fxGrid').innerHTML=tiles.map(x=>{
    const disabled=lightZone!==6&&syncSide&&x.mode<99&&!syncFxAllowed(x.mode);
