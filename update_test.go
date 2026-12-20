@@ -29,3 +29,15 @@ func TestFindAssetURLs(t *testing.T) {
 		t.Fatalf("urls=%v", urls)
 	}
 }
+
+func TestParseFirmwareURL(t *testing.T) {
+	if got := parseFirmwareURL(`x https://cdn.gravastar.com/files/K98Pro-firmware-update.zip y`); got == "" {
+		t.Fatal("firmware url not found")
+	}
+	if got := parseFirmwareURL(`https://evil.example.com/firmware.zip`); got != "" {
+		t.Fatalf("unofficial host accepted: %s", got)
+	}
+	if !validFirmwareZip([]byte{'P', 'K', 3, 4, 1}) || validFirmwareZip([]byte("nope!")) {
+		t.Fatal("zip validation wrong")
+	}
+}
