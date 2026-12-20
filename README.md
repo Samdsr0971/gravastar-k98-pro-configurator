@@ -1,3 +1,8 @@
+## v1.3.2 — نورپردازی Redragon K736 PRO / Redragon K736 PRO lighting
+
+- **فارسی:** برنامه‌ی رسمی Redragon K736-PRO-M نسخه‌ی 2.1.91 دانلود و فقط به‌صورت ایستا بررسی شد (اجرا نشد). همه‌ی افکت‌های استخراج‌شده از برنامه و دفترچه جای Dragon قدیمی نشستند و هیچ Dragon مستقلی نماند: Drift، Waves Ripple، Stars Twinkle، Peaks Rising، Sine Wave، Caispring Surging، Snow، Flowers Blooming، Laser، Peak Turn، Inclined Rain، Through the Snow، Emerge Endlessly، Always On، Dynamic Breathing، Spectrum Cycle، Steady Stream، Shadowing، Colorful Vertical & Horizontal، Write، Wave، Reactive و افکت‌های عمومی داخل برنامه (Breath تا Light Train) در هر دو زون کلید و نور کناری. روشنایی و سرعت Redragon پنج‌سطحی شدند. افکت‌ها به نزدیک‌ترین حالت بومی GravaStar نگاشت شده‌اند، نه فریم‌ویر Redragon؛ تست روی کیبورد رضا لازم است.
+- **English:** Official Redragon K736-PRO-M software v2.1.91 was downloaded and statically inspected only (not run). All extracted software/manual effects replaced the old Dragon category with no standalone Dragon left, in both key and side zones; Redragon brightness/speed are 5-level. Effects map to nearest native GravaStar modes, not Redragon firmware; Reza's hardware test is required.
+
 ## v1.3.1 — اندازه‌های سایت اصلی / Original-site measurements
 
 - **فارسی:** اندازه و رنگ‌های بررسی زنده‌ی سایت اصلی روی همه‌ی صفحه‌ها اعمال شد: سایدبار ۲۲۰، نوار بالا ۵۲، پنل‌ها و کارت‌های تیره با حاشیه‌ی کم‌رنگ و گوشه‌های تقریباً مربعی، تاگل ۵۰×۲۶، اسلایدر ۴px، تب‌های نورپردازی ۱۰۰×۲۸، کاشی افکت ۳۴px، باکس رنگ ۳۱۵×۱۳۵ و نوار رنگ ۳۱۵×۱۲، پیش‌نمایش نمایشگر ۸۰۰px با دکمه‌های ۱۸۰×۳۶، تب‌های ریمپ ۸۰×۳۰ و جستجوی ۲۶۰×۳۴ و کلیدهای ۵۰px، کارت‌های Advanced و ردیف ماکرو ۷۲px، کشوی ماکرو ۱۱۵۰px، کارت پروفایل ۱۸۰px و تنظیمات دیگر در دو ستون. دسته‌های اضافه‌ی Redragon/Epo/Light Dance و نوار سایه حفظ شدند؛ پس برنامه کپی بایت‌به‌بایت سایت نیست و رفتار سخت‌افزاری باید روی کیبورد رضا تست شود.
@@ -5,9 +10,9 @@
 
 # v1.2.3 — اصلاح دکمه Side Light Sync / Side Light Sync toggle fix
 
-دکمه‌ی Side Light Sync با افکت‌های Dragon/Epo/Light Dance روشن نمی‌ماند: وضعیت Sync در بک‌اند ثبت نمی‌شد و رویداد وضعیت بعدی آن را خاموش برمی‌گرداند. حالا هم رابط کاربری وضعیت در انتظار را نگه می‌دارد و هم بک‌اند Sync را ثبت می‌کند و با روشن بودن آن نور کناری هم نوشته می‌شود. آماده‌ی تست رضاست.
+دکمه‌ی Side Light Sync با افکت‌های Redragon/Epo/Light Dance روشن نمی‌ماند: وضعیت Sync در بک‌اند ثبت نمی‌شد و رویداد وضعیت بعدی آن را خاموش برمی‌گرداند. حالا هم رابط کاربری وضعیت در انتظار را نگه می‌دارد و هم بک‌اند Sync را ثبت می‌کند و با روشن بودن آن نور کناری هم نوشته می‌شود. آماده‌ی تست رضاست.
 
-The Side Light Sync toggle would not stay on with Dragon/Epo/Light Dance effects: backend state never recorded Sync, so the next state event reverted it. The UI now holds the pending state and the backend records Sync and writes the side zone when on. Ready for Reza's test.
+The Side Light Sync toggle would not stay on with Redragon/Epo/Light Dance effects: backend state never recorded Sync, so the next state event reverted it. The UI now holds the pending state and the backend records Sync and writes the side zone when on. Ready for Reza's test.
 
 # Key Remapping — پالت Basic مثل عکس مرجع / Basic palette like reference photo
 
@@ -19,9 +24,9 @@ The Basic palette in Key Remapping now follows Reza's second photo: very dark pa
 
 # v1.2.0.0 — GravaStar Mercury K98 Pro
 
-تغییرات نسخه‌ی ۱٫۲ رضا روی سورس اعمال شد: افکت‌های نرم‌افزاری Dragon/Epo/Light Dance، رابط ۱۲زبانه، Factory Reset با تأیید، دانلود و اجرای آپدیتر رسمی فریم‌ویر، مسیر دانگل با فیلتر ACK و زمان انتظار بیشتر، نام و نسخه‌ی 1.2.0.0.
+تغییرات نسخه‌ی ۱٫۲ رضا روی سورس اعمال شد: افکت‌های نرم‌افزاری Redragon/Epo/Light Dance، رابط ۱۲زبانه، Factory Reset با تأیید، دانلود و اجرای آپدیتر رسمی فریم‌ویر، مسیر دانگل با فیلتر ACK و زمان انتظار بیشتر، نام و نسخه‌ی 1.2.0.0.
 
-v1.2 changes applied to source: Dragon/Epo/Light Dance software effects, 12-language UI, confirmed Factory Reset, official firmware updater download/launch, dongle ACK filtering, name/version 1.2.0.0. Hardware behaviour still needs Reza's keyboard test.
+v1.2 changes applied to source: Redragon/Epo/Light Dance software effects, 12-language UI, confirmed Factory Reset, official firmware updater download/launch, dongle ACK filtering, name/version 1.2.0.0. Hardware behaviour still needs Reza's keyboard test.
 
 # GravaStar K98 Pro — برنامه‌ی بومی آفلاین / Native Offline App
 

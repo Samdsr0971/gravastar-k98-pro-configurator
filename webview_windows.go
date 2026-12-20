@@ -990,7 +990,7 @@ func (a *app) dispatch(action, payload string) string {
 		// without this, the next state event carried the old
 		// syncSide=false and the UI toggle snapped back off, so
 		// Side Light Sync could never be turned on with a
-		// Dragon/Epo/Light Dance effect selected.
+		// Redragon/Epo/Light Dance effect selected.
 		a.lightZone, a.effectMode = p.Zone, p.Mode
 		a.brightPct, a.speedPct = p.Bright, p.Speed
 		a.syncSide = p.Sync
