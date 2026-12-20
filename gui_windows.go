@@ -40,7 +40,7 @@ func brush(c walk.Color) *walk.SolidColorBrush {
 }
 
 var stringsTable = map[string][2]string{
-	"title":             {"GravaStar K98 Pro", "GravaStar K98 Pro"},
+	"title":             {"GravaStar Mercury K98 Pro", "GravaStar Mercury K98 Pro"},
 	"profile":           {"پروفایل داخلی", "Onboard Profile"},
 	"menu_settings":     {"تنظیمات کیبورد", "Keyboard Settings"},
 	"menu_lighting":     {"نورپردازی", "Lighting"},
@@ -328,6 +328,8 @@ type app struct {
 	latestFirmware   string
 	updateChecked    bool
 	updateAvailable  bool
+	updateBusy       bool
+	updateStatus     string
 	advKeyID         int
 	advKeyID2        int
 	advMode          int
@@ -394,6 +396,7 @@ func (a *app) stateEvent() map[string]interface{} {
 		"latestFirmware":   a.latestFirmware,
 		"updateChecked":    a.updateChecked,
 		"updateAvailable":  a.updateAvailable,
+		"updateBusy":       a.updateBusy, "updateStatus": a.updateStatus,
 	}
 }
 
