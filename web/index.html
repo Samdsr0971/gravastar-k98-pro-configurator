@@ -325,13 +325,18 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 #palSeg{border-radius:0;padding:0;gap:0;background:#272f32;overflow:hidden}
 #palSeg button{height:30px;min-width:110px;padding:0 18px;border-radius:0;font-size:15px;font-weight:600;color:#eef2f2}
 #palSeg button.active{background:#c3ff00;color:#101314}
-#page-remap .card{margin-bottom:0;padding:26px 28px 26px;background:#1a1f22;border-color:#1a1f22;border-radius:0}
+#page-remap .card{margin-bottom:0;padding:22px 24px 16px;background:#1a1f22;border-color:#1a1f22;border-radius:0;width:100%}
 #page-remap .card>.row{flex-wrap:nowrap;align-items:center;gap:14px}
 #page-remap .helpDot{width:24px;height:24px;border:0;color:#d7dee0}
 #palSearch{border-radius:0;background:#1a1f22;border:1px solid #39434a;color:#d7dee0;padding:0 14px;height:38px;width:205px;flex:none;font-size:14px}
 #palSearch::placeholder{color:#aeb9bd}
-.palette.basicGrid{grid-template-columns:repeat(94,minmax(0,1fr));gap:0;margin:27px 0 0;width:min(1185px,72%);max-width:none;justify-content:start}
-.palette.basicGrid .pkey{border-radius:0;background:#0f1314;border-color:#262e33;padding:0 1px;margin:0 .84% 11px 0;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;min-height:41px;color:#eef2f2}
+body[data-page="remap"] #kbWrap{flex:none;align-items:flex-start;padding:18px 18px 0}
+body[data-page="remap"] #tabsBar{padding:12px 28px 10px}
+body[data-page="remap"] #pages{margin-top:auto;padding:8px 18px 14px;width:100%}
+#page-remap.active{padding:0;background:transparent;border:0}
+body[data-page="remap"] #kbStage{width:min(1185px,100%,calc((100vh - 537px)*2.857))}
+.palette.basicGrid{grid-template-columns:repeat(94,minmax(0,1fr));gap:0;margin:24px 0 0;width:min(1185px,100%);max-width:none;justify-content:start}
+.palette.basicGrid .pkey{border-radius:0;background:#0f1314;border-color:#262e33;padding:0 1px;margin:0 .7% 10px 0;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;min-height:46px;color:#eef2f2;overflow:visible;text-overflow:clip}
 .palette.basicGrid .pkey:hover{border-color:#59666b}
 .palette.basicGrid .pkey.sel{border-color:#c3ff00;box-shadow:inset 0 0 0 1px #c3ff00}
 .palette.basicGrid .pkey.numEnter{justify-content:flex-start;padding-left:5px;font-size:12px}
@@ -381,6 +386,7 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
    square icon tiles. Longer palettes scroll inside the fixed box. */
 #page-remap .card{height:auto;min-height:0}
 #palette{height:auto;min-height:0;max-height:372px;align-content:start;overflow-y:auto;scrollbar-gutter:stable}
+#palette.basicGrid{max-height:none;overflow:visible;scrollbar-gutter:auto}
 #palette.combosGrid{overflow:hidden}
 .palette.controlsGrid{grid-template-columns:repeat(auto-fill,64px);gap:10px;justify-content:start}
 .palette.controlsGrid .pkey{width:64px;height:64px;padding:0;border-radius:2px;background:#0a0d0f;border-color:#5a6a6f;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1}
