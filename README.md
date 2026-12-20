@@ -1,3 +1,9 @@
+## v1.3.4 — ثابت ماندن باکس Basic در Key Remapping / Steady Basic box in Key Remapping
+
+در Key Remapping > Basic با انتخاب هر کلید باکس پایین می‌افتاد؛ پنل از فضای باقی‌مانده زیر کیبورد بلندتر بود و صفحه اسکرول می‌گرفت. حالا ارتفاع واقعی پنل در اندازه کیبورد حساب می‌شود و شش ردیف Basic ارتفاع ثابت دارند تا باکس هنگام انتخاب جابه‌جا نشود. تست روی کیبورد رضا هنوز لازم است.
+
+In Key Remapping > Basic the box dropped whenever a key was picked; the panel was taller than the space left under the keyboard, so the page scrolled. The keyboard sizing now reserves the panel's real height and the six Basic rows have a fixed height, so the box stays put on selection. Reza's keyboard test is still needed.
+
 ## v1.3.3 — افکت‌های Redragon تک‌رنگ / Single-colour Redragon effects
 
 افکت‌های Redragon حالا تک‌رنگ‌اند و با رنگ انتخاب‌شده در Lighting Settings (انتخاب‌گر رنگ، HEX/RGB، پریست‌ها) اجرا می‌شوند؛ روشنایی و سرعت هم از همان تنظیمات تغییر می‌کنند. فقط با روشن‌کردن Random Color Shift رنگی/تصادفی می‌شوند. این رفتار برای هر دو زون (Key Backlight و Side Light) و با Side Light Sync هم اعمال می‌شود؛ Random هر زون مستقل می‌ماند.

@@ -562,6 +562,17 @@ input[type=range]::-webkit-slider-thumb{width:12px;height:12px;background:#c8f00
 #page-other .seg button.active{background:#c8f000;color:#0a0f0e}
 @media(max-width:1240px){.lightCols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#page-other.active{grid-template-columns:minmax(0,1fr)}#profileRows{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.lightCols{grid-template-columns:minmax(0,1fr)}#palSearch{width:170px}#page-lighting .colorGrid{grid-template-columns:minmax(0,1fr) 96px}}
+
+/* Key Remapping > Basic: keep the palette box still when a key is
+   picked. The panel used to be taller than the space left under the
+   keyboard, so the page scrolled and the box dropped on selection.
+   Reserve the panel's real height in the keyboard sizing and pin
+   the six Basic rows to a fixed height. */
+body[data-page="remap"] #kbStage{width:min(1185px,100%,max(320px,calc((100vh - 640px)*2.857)))}
+body[data-page="remap"] #pages{margin-top:0;overflow-anchor:none}
+#palette.basicGrid{grid-template-rows:repeat(6,50px);row-gap:10px;height:350px}
+.palette.basicGrid .pkey{height:100%;min-height:0;margin-bottom:0}
+.palette.basicGrid .pkey.sel{font-weight:500;border-width:1px}
 </style></head><body>
 <aside id="sidebar">
  <div class="brand"><img id="brandLogo" alt=""><span>GravaStar</span></div>
