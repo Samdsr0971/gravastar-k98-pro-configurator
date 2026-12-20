@@ -1,0 +1,17 @@
+# Build outputs
+*.exe
+*.zip
+*.syso
+# Logs and local/personal state
+*.log
+gravastar-local.json
+cloud-profiles/
+# Signing secrets (NEVER commit private keys)
+*.key
+*.p12
+*.pfx
+*.pem
+signing-private/
+# OS/editor
+.DS_Store
+Thumbs.db

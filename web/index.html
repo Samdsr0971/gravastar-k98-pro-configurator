@@ -322,14 +322,21 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 .cfgRow{display:flex;align-items:center;gap:10px;background:#29343a;border:1px solid #39474d;border-radius:2px;padding:12px 14px;margin-bottom:10px}
 .cfgRow .btn{margin-left:auto}
 /* Remapping palette like the screenshots */
-#palSeg{border-radius:2px;padding:0;gap:0;background:#232d32;overflow:hidden}
-#palSeg button{padding:7px 17px;border-radius:0;font-size:14px}
-#palSeg button.active{background:#c3ff00}
-#page-remap .card{margin-bottom:0;padding:14px 18px 18px;background:#282f33}
-#page-remap .card>.row{flex-wrap:nowrap}
-#palSearch{border-radius:2px;background:#1a1f22;padding:7px 12px;width:175px;flex:none}
-.palette.basicGrid{grid-template-columns:repeat(24,minmax(0,1fr));gap:9px;margin:12px 0 0;max-width:1291px}
-.palette.basicGrid .pkey{border-radius:2px;background:#0e1216;border-color:#454f55;padding:10px 0;font-size:14px;display:flex;align-items:center;justify-content:center;min-height:42px}
+#palSeg{border-radius:0;padding:0;gap:0;background:#272f32;overflow:hidden}
+#palSeg button{height:30px;min-width:110px;padding:0 18px;border-radius:0;font-size:15px;font-weight:600;color:#eef2f2}
+#palSeg button.active{background:#c3ff00;color:#101314}
+#page-remap .card{margin-bottom:0;padding:26px 28px 26px;background:#1a1f22;border-color:#1a1f22;border-radius:0}
+#page-remap .card>.row{flex-wrap:nowrap;align-items:center;gap:14px}
+#page-remap .helpDot{width:24px;height:24px;border:0;color:#d7dee0}
+#palSearch{border-radius:0;background:#1a1f22;border:1px solid #39434a;color:#d7dee0;padding:0 14px;height:38px;width:205px;flex:none;font-size:14px}
+#palSearch::placeholder{color:#aeb9bd}
+.palette.basicGrid{grid-template-columns:repeat(94,minmax(0,1fr));gap:0;margin:27px 0 0;width:min(1185px,72%);max-width:none;justify-content:start}
+.palette.basicGrid .pkey{border-radius:0;background:#0f1314;border-color:#262e33;padding:0 1px;margin:0 .84% 11px 0;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;min-height:41px;color:#eef2f2}
+.palette.basicGrid .pkey:hover{border-color:#59666b}
+.palette.basicGrid .pkey.sel{border-color:#c3ff00;box-shadow:inset 0 0 0 1px #c3ff00}
+.palette.basicGrid .pkey.numEnter{justify-content:flex-start;padding-left:5px;font-size:12px}
+@media(max-width:1200px){.palette.basicGrid{width:100%}}
+@media(max-width:860px){#palSeg button{padding:0 12px}#palSearch{width:150px}}
 .palette.combosGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr);grid-template-rows:minmax(0,1fr);gap:14px;align-items:stretch;overflow:hidden}
 .comboCustom{background:#1d252a;border:1px solid #2c383e;padding:16px 20px;min-height:0;overflow:hidden}
 .comboCustom .desc{margin-bottom:2px}.comboCustom .lbl{margin:6px 0 4px}
@@ -351,8 +358,8 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 #selectKeyBox{background:#232d32;border:1px solid #3c484e;border-radius:2px;width:min(1240px,96vw);max-height:92vh;overflow:auto;padding:22px 26px 26px;position:relative;box-shadow:0 18px 50px #000c}
 #selectKeyBox h3{font-size:17px;margin-bottom:20px}
 #selectKeyClose{position:absolute;top:12px;right:18px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1;padding:2px 6px}
-#selectKeyGrid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:7px}
-#selectKeyGrid .pkey{background:#05090c;border:1px solid #5a6a6f;border-radius:2px;min-height:52px;padding:6px 1px;font-size:13px;display:flex;align-items:center;justify-content:center}
+#selectKeyGrid{display:grid;grid-template-columns:repeat(94,minmax(0,1fr));gap:0}
+#selectKeyGrid .pkey{background:#0f1314;border:1px solid #262e33;border-radius:0;min-height:48px;padding:6px 1px;margin:0 .7% 9px 0;font-size:13px;display:flex;align-items:center;justify-content:center}
 #selectKeyGrid .pkey:hover{border-color:#c3ff00}
 /* Notice dialog (Win/Mac switch), like the site */
 #noticeDlg{position:fixed;inset:0;background:rgba(5,8,9,.45);z-index:26;display:none;align-items:center;justify-content:center;padding:24px}
@@ -373,7 +380,7 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
    opening Combos / selecting never shifts the layout; Controls =
    square icon tiles. Longer palettes scroll inside the fixed box. */
 #page-remap .card{height:auto;min-height:0}
-#palette{height:auto;min-height:0;max-height:344px;align-content:start;overflow-y:auto;scrollbar-gutter:stable}
+#palette{height:auto;min-height:0;max-height:372px;align-content:start;overflow-y:auto;scrollbar-gutter:stable}
 #palette.combosGrid{overflow:hidden}
 .palette.controlsGrid{grid-template-columns:repeat(auto-fill,64px);gap:10px;justify-content:start}
 .palette.controlsGrid .pkey{width:64px;height:64px;padding:0;border-radius:2px;background:#0a0d0f;border-color:#5a6a6f;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1}
@@ -756,7 +763,7 @@ function pagesHTML(){return `
 </section>
 <section class="page" id="page-remap">
  <div class="card"><div class="row">${segHTML('palSeg',ST.categories,0)}
-  <span class="helpDot" title="${t('selected_key')}">?</span>
+  <span class="helpDot" title="${t('selected_key')}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 9-7 9-7-9z"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span>
   <input type="text" id="palSearch" placeholder="⌕ ${t('search_key')}" style="margin-left:auto"></div>
   <div class="palette" id="palette"></div></div>
 </section>
@@ -885,7 +892,7 @@ function startLightDance(){
  stopLightDance();
  const tick=()=>{
    danceStep++;
-   call('softwareEffect',{zone:lightZone,mode:effectMode,bright,speed});
+   call('softwareEffect',{zone:lightZone,mode:effectMode,bright,speed,sync:syncSide});
  };
  tick();
  // Native animations keep running on the keyboard by themselves;
@@ -909,6 +916,14 @@ function applyLighting(){
 // backend coalesces the same way) with a final write on release.
 let liveTimer=null,lastLiveSend=0;
 function sendLightingLive(final){
+ if(effectMode>=99){saveLightCache();refreshKbGlow();
+  const sendSw=()=>{lastLiveSend=Date.now();addToRecent();
+   call('softwareEffect',{zone:lightZone,mode:effectMode,bright,speed,sync:syncSide})};
+  clearTimeout(liveTimer);liveTimer=null;
+  if(final){sendSw();return}
+  const waitSw=100-(Date.now()-lastLiveSend);
+  if(waitSw<=0)sendSw();else liveTimer=setTimeout(sendSw,waitSw);
+  return}
  normalizeSyncFx();saveLightCache();
  const payload=lightingPayload({live:true,final:!!final});markLightingPending(payload);
  const send=()=>{lastLiveSend=Date.now();addToRecent();
@@ -1344,12 +1359,12 @@ function basicLayoutItems(){
  const byName={};(ST.palettes.Basic||[]).forEach(x=>{if(!(x.Name in byName))byName[x.Name]=x});
  const U=(label,name,value)=>({label,Name:name||label,Value:value!==undefined?value:(byName[name||label]?byName[name||label].Value:0)});
  const rows=[
-  [[U('Esc'),1,1],[U('F1'),1,3],[U('F2'),1],[U('F3'),1],[U('F4'),1],[U('F5'),1,8],[U('F6'),1],[U('F7'),1],[U('F8'),1],[U('F9'),1,13],[U('F10'),1],[U('F11'),1],[U('F12'),1],[U('PRTSC'),1,18],[U('LOCK'),1],[U('PAUSE'),1]],
-  [[U('`~','~'),1,1],[U('1!','1'),1],[U('2@','2'),1],[U('3#','3'),1],[U('4$','4'),1],[U('5%','5'),1],[U('6^','6'),1],[U('7&','7'),1],[U('8*','8'),1],[U('9(','9'),1],[U('0)','0'),1],[U('-_','-'),1],[U('=+','='),1],[U('Backspace','Bksp'),2],[U('INS'),1,18],[U('HOME'),1],[U('PGUP'),1],[U('Num','Num',0x53),1,22],[U('/','/',0x54),1],[U('*','*',0x55),1],[U('-','-',0x56),1]],
-  [[U('Tab'),2,1],[U('Q'),1],[U('W'),1],[U('E'),1],[U('R'),1],[U('T'),1],[U('Y'),1],[U('U'),1],[U('I'),1],[U('O'),1],[U('P'),1],[U('[{','['),1],[U(']}',']'),1],[U('\\|','\\'),1],[U('DEL'),1,18],[U('END'),1],[U('PGDN'),1],[U('7','7',0x5f),1,22],[U('8','8',0x60),1],[U('9','9',0x61),1],[U('+','+',0x57),1,0,2]],
-  [[U('Caps'),2,1],[U('A'),1],[U('S'),1],[U('D'),1],[U('F'),1],[U('G'),1],[U('H'),1],[U('J'),1],[U('K'),1],[U('L'),1],[U(';:',';'),1],[U('\'"',"'"),1],[U('Enter','Enter',0x28),2],[U('4','4',0x5c),1,22],[U('5','5',0x5d),1],[U('6','6',0x5e),1]],
-  [[U('Shift','Shift',0x20000),2,1],[U('Z'),1],[U('X'),1],[U('C'),1],[U('V'),1],[U('B'),1],[U('N'),1],[U('M'),1],[U(',<',','),1],[U('.>','.'),1],[U('/?','/'),1],[U('Shift','Shift',0x200000),3],[U('↑'),1,19],[U('1','1',0x59),1,22],[U('2','2',0x5a),1],[U('3','3',0x5b),1],[U('Enter','Ent',0x58),1,0,2]],
-  [[U('Ctrl','Ctrl',0x10000),2,1],[U('Win','Win',0x80000),1],[U('Alt','Alt',0x40000),1],[U('Space'),6],[U('Alt','Alt',0x400000),1],[U('Win','Win',0x800000),1],[U('MENU','MENU',0x65),1],[U('Ctrl','Ctrl',0x100000),1],[U('←'),1,18],[U('↓'),1],[U('→'),1],[U('0','0',0x62),2,22],[U('.','.',0x63),1]],
+  [[U('Esc'),4,1],[U('F1'),4,9],[U('F2'),4],[U('F3'),4],[U('F4'),4],[U('F5'),4,27],[U('F6'),4],[U('F7'),4],[U('F8'),4],[U('F9'),4,45],[U('F10'),4],[U('F11'),4],[U('F12'),4],[U('PRTSC'),4,64],[U('LOCK'),4],[U('PAUSE'),4]],
+  [[U('`~','~'),4,1],[U('1!','1'),4],[U('2@','2'),4],[U('3#','3'),4],[U('4$','4'),4],[U('5%','5'),4],[U('6^','6'),4],[U('7&','7'),4],[U('8*','8'),4],[U('9(','9'),4],[U('0)','0'),4],[U('-_','-'),4],[U('=+','='),4],[U('Backspace','Bksp'),8],[U('INS'),4,64],[U('HOME'),4],[U('PGUP'),4],[U('Num','Num',0x53),4,78],[U('/','/',0x54),4],[U('*','*',0x55),4],[U('-','-',0x56),4]],
+  [[U('Tab'),6,1],[U('Q'),4,7],[U('W'),4],[U('E'),4],[U('R'),4],[U('T'),4],[U('Y'),4],[U('U'),4],[U('I'),4],[U('O'),4],[U('P'),4],[U('[{','['),4],[U(']}',']'),4],[U('\\|','\\'),6],[U('DEL'),4,64],[U('END'),4],[U('PGDN'),4],[U('7','7',0x5f),4,78],[U('8','8',0x60),4],[U('9','9',0x61),4],[U('+','+',0x57),4,0,2]],
+  [[U('Caps'),8,1],[U('A'),4,9],[U('S'),4],[U('D'),4],[U('F'),4],[U('G'),4],[U('H'),4],[U('J'),4],[U('K'),4],[U('L'),4],[U(';:',';'),4],[U('\'"',"'"),4],[U('Enter','Enter',0x28),8],[U('4','4',0x5c),4,78],[U('5','5',0x5d),4],[U('6','6',0x5e),4]],
+  [[U('Shift','Shift',0x20000),10,1],[U('Z'),4,11],[U('X'),4],[U('C'),4],[U('V'),4],[U('B'),4],[U('N'),4],[U('M'),4],[U(',<',','),4],[U('.>','.'),4],[U('/?','/'),4],[U('Shift','Shift',0x200000),10],[U('↑'),4,68],[U('1','1',0x59),4,78],[U('2','2',0x5a),4],[U('3','3',0x5b),4],[U('Enter','Ent',0x58),4,0,2]],
+  [[U('Ctrl','Ctrl',0x10000),5,1],[U('Win','Win',0x80000),5],[U('Alt','Alt',0x40000),5],[U('Space'),24],[U('Alt','Alt',0x400000),5],[U('Win','Win',0x800000),5],[U('MENU','MENU',0x65),5],[U('Ctrl','Ctrl',0x100000),5],[U('←'),4,64],[U('↓'),4],[U('→'),4],[U('0','0',0x62),8,78],[U('.','.',0x63),4]],
  ];
  const out=[];
  rows.forEach((row,r)=>{let col=1;row.forEach(it=>{
@@ -1407,7 +1422,7 @@ function renderPalette(){
  if(palCat==='Basic'&&!q){
   pal.className='palette basicGrid';
   pal.innerHTML=basicLayoutItems().map((x,i)=>
-   `<div class="pkey" data-i="${i}" title="${esc(x.Name)}" style="grid-column:${x.col} / span ${x.span};grid-row:${x.row} / span ${x.rowSpan}${/^F\d+$/.test(x.label)?';transform:translateX(-55%)':''}">${esc(x.label)}</div>`).join('');
+   `<div class="pkey ${x.col===90&&x.rowSpan===2?'numEnter':''}" data-i="${i}" title="${esc(x.Name)}" style="grid-column:${x.col} / span ${x.span};grid-row:${x.row} / span ${x.rowSpan}">${esc(x.label)}</div>`).join('');
   const items=basicLayoutItems();
   pal.querySelectorAll('.pkey').forEach(el=>el.onclick=()=>{
    pal.querySelectorAll('.pkey').forEach(y=>y.classList.remove('sel'));el.classList.add('sel');

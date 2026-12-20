@@ -836,6 +836,13 @@ func (a *app) dispatch(action, payload string) string {
 		a.brightPct, a.speedPct = p.Bright, p.Speed
 		a.syncSide, a.randomColor = p.Sync, p.Random
 		a.storeLightingSettings(p.Zone, set)
+		if p.Mode >= 99 {
+			// Software effect ids (99-143) are not native modes;
+			// map them per zone (and to the side zone when Sync
+			// is on) instead of failing validation.
+			a.applySoftwareEffect(p.Mode, p.Zone, p.Bright, p.Speed, p.Sync)
+			break
+		}
 		if a.conn != nil {
 			if p.Live {
 				// Color drag: apply live while dragging, final
@@ -979,19 +986,7 @@ func (a *app) dispatch(action, payload string) string {
 		go a.monitorTransports()
 
 	case "softwareEffect":
-		zone, mode, bright, speed := p.Zone, p.Mode, p.Bright, p.Speed
-		a.runAsync(func() error {
-			conn, err := a.requireConn()
-			if err != nil {
-				return err
-			}
-			rec, err := softwareEffectNative(mode, zone, bright, speed)
-			if err != nil {
-				return err
-			}
-			a.logf("Software effect %d -> native zone %d mode %d", mode, zone, rec.Mode)
-			return a.writeLightingZone(conn, zone, rec)
-		})
+		a.applySoftwareEffect(p.Mode, p.Zone, p.Bright, p.Speed, p.Sync)
 	case "factoryReset":
 		a.runAsync(func() error {
 			conn, err := a.requireConn()
@@ -1300,4 +1295,34 @@ func displayLibraryDir() string {
 		return "display-library"
 	}
 	return filepath.Join(filepath.Dir(exe), "display-library")
+}
+
+// applySoftwareEffect maps a software effect id (99-143) onto the
+// closest native effect and writes it; with Side Light Sync on from
+// the key zone, the side zone gets its own mapped native mode too
+// (e.g. 115 -> keys mode 13, side mode 1), never the raw id.
+func (a *app) applySoftwareEffect(mode, zone, bright, speed int, syncSide bool) {
+	a.runAsync(func() error {
+		conn, err := a.requireConn()
+		if err != nil {
+			return err
+		}
+		rec, err := softwareEffectNative(mode, zone, bright, speed)
+		if err != nil {
+			return err
+		}
+		a.logf("Software effect %d -> native zone %d mode %d", mode, zone, rec.Mode)
+		if err := a.writeLightingZone(conn, zone, rec); err != nil {
+			return err
+		}
+		if syncSide && zone == 1 {
+			side, err := softwareEffectNative(mode, 6, bright, speed)
+			if err != nil {
+				return err
+			}
+			a.logf("Software effect %d sync -> native zone 6 mode %d", mode, side.Mode)
+			return a.writeLightingZone(conn, 6, side)
+		}
+		return nil
+	})
 }

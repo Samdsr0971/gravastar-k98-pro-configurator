@@ -1,3 +1,11 @@
+# Key Remapping — پالت Basic مثل عکس مرجع / Basic palette like reference photo
+
+پالت Basic در Key Remapping مثل عکس دوم رضا شد: پنل خیلی تیره، تب Basic زرد و بقیه‌ی تب‌ها تیره، آیکن راهنمای لوزی، Search keys بالا-راست، کلیدهای مشکی جمع‌وجور سمت چپ با فاصله‌های عکس، خوشه‌ی PRTSC/LOCK/PAUSE و INS/HOME/PGUP و DEL/END/PGDN، نامپد با + و Enter بلند، کلیدهای جهت‌دار و فضای خالی تیره در سمت راست. جستجو و ریمپ مثل قبل کار می‌کند. آماده‌ی تست رضاست؛ تا کنار عکس نگذارد ادعای دقیقاً یکی بودن نمی‌کنیم.
+
+The Basic palette in Key Remapping now follows Reza's second photo: very dark panel, yellow Basic tab with dark sibling tabs, diamond help icon, Search keys top-right, compact black left-aligned keys with photo-like gaps, PRTSC/nav clusters, numpad with tall +/Enter, arrows, and empty dark space on the right. Search and remapping are unchanged. Ready for Reza's test; not claimed identical until he compares it.
+
+همچنین خطای لاگ رضا اصلاح شد: افکت نرم‌افزاری 115 با Side Light Sync دیگر `unsupported lighting mode 115` نمی‌دهد؛ به کلیدها mode 13 و نور کناری mode 1 نگاشت می‌شود و کشیدن رنگ هم از همان مسیر می‌رود. / Also fixed Reza's log error: software effect 115 with Side Light Sync no longer errors; it maps to keys mode 13 and side mode 1, and colour drag uses the same path.
+
 # v1.2.0.0 — GravaStar Mercury K98 Pro
 
 تغییرات نسخه‌ی ۱٫۲ رضا روی سورس اعمال شد: افکت‌های نرم‌افزاری Dragon/Epo/Light Dance، رابط ۱۲زبانه، Factory Reset با تأیید، دانلود و اجرای آپدیتر رسمی فریم‌ویر، مسیر دانگل با فیلتر ACK و زمان انتظار بیشتر، نام و نسخه‌ی 1.2.0.0.
