@@ -488,3 +488,20 @@ func TestTransportSelector(t *testing.T) {
 		t.Fatalf("default must be USB priority: %v", got)
 	}
 }
+
+func TestSoftwareEffectNative(t *testing.T) {
+	for id := range softwareEffectMap {
+		for _, zone := range []int{1, 6} {
+			rec, err := softwareEffectNative(id, zone, 50, 50)
+			if err != nil {
+				t.Fatalf("effect %d zone %d: %v", id, zone, err)
+			}
+			if zone == 6 && rec.Mode > 5 {
+				t.Fatalf("effect %d side mode %d out of side enum", id, rec.Mode)
+			}
+		}
+	}
+	if _, err := softwareEffectNative(999, 1, 50, 50); err == nil {
+		t.Fatal("unknown software effect accepted")
+	}
+}
