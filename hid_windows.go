@@ -461,6 +461,9 @@ func (c *hidConn) queryMatchLocked(tx []byte, timeout time.Duration, match func(
 	if err := c.writePayloadQuiet(tx, quiet); err != nil {
 		return nil, false, err
 	}
+	if c.isDongle() && timeout < 2500*time.Millisecond {
+		timeout = 2500 * time.Millisecond // receiver latency + ACK frames
+	}
 	deadline := time.Now().Add(timeout)
 	for iter := 0; iter < 64; iter++ { // hard cap: unsolicited fe pushes cannot loop forever
 		remain := time.Until(deadline)
@@ -471,7 +474,11 @@ func (c *hidConn) queryMatchLocked(tx []byte, timeout time.Duration, match func(
 		if err != nil {
 			return nil, true, err
 		}
-		if match(tx, rx) {
+		if c.isDongle() {
+			if c.processDongleFrame(tx, rx, match) {
+				return rx, true, nil
+			}
+		} else if match(tx, rx) {
 			return rx, true, nil
 		}
 		if !quiet {
@@ -543,4 +550,30 @@ func (c *hidConn) readQuery(q readQuery) ([]byte, string, error) {
 		return data, decoded, fmt.Errorf("empty/echo response for %s", q.What)
 	}
 	return data, decoded, nil
+}
+
+// --- 2.4G dongle path (v1.2) ---
+// The receiver exposes the same verified ByteTech vendor channel,
+// but answers can arrive with extra unsolicited/ACK frames and more
+// latency than USB. Dongle queries therefore get a longer window
+// and explicitly filter ACK/unsolicited frames before matching.
+func (c *hidConn) isDongle() bool { return c.dev.PID == receiverPID }
+
+func isDongleAckFor(tx, rx []byte) bool {
+	// ACK/echo frames repeat cmd+zone with zero declared length, or
+	// are unsolicited 0xfe pushes; neither is the real response.
+	if len(rx) < 6 {
+		return true
+	}
+	if rx[0] == 0xfe {
+		return true
+	}
+	return rx[0] == tx[0] && rx[1] == tx[1] && rx[5] == 0 && tx[5] != 0
+}
+
+func (c *hidConn) processDongleFrame(tx, rx []byte, match func(tx, rx []byte) bool) bool {
+	if isDongleAckFor(tx, rx) {
+		return false
+	}
+	return match(tx, rx)
 }
