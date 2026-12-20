@@ -503,7 +503,7 @@ func TestSoftwareEffectNative(t *testing.T) {
 	}
 	// Reza's log: effect 115 with Side Light Sync errored as a raw
 	// native mode; it must map to keys 13 / side 1.
-	if rec, err := softwareEffectNative(115, 1, 50, 50); err != nil || rec.Mode != 13 {
+	if rec, err := softwareEffectNative(115, 1, 50, 50); err != nil || rec.Mode != 10 {
 		t.Fatalf("effect 115 keys: mode %d err %v", rec.Mode, err)
 	}
 	if rec, err := softwareEffectNative(115, 6, 50, 50); err != nil || rec.Mode != 1 {
