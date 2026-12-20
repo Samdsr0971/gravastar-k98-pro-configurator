@@ -86,3 +86,31 @@ func findAssetURLs(html, base string) []string {
 	}
 	return out
 }
+
+// Firmware download helpers (v1.2): find the official updater file
+// URL published on the official page/assets and validate the zip.
+var firmwareFileRe = regexp.MustCompile(`https://[^\s"'<>]+\.(?:zip|exe)(?:\?[^\s"'<>]*)?`)
+
+// parseFirmwareURL returns the first official-host firmware/updater
+// download URL in text, preferring names mentioning firmware/update.
+func parseFirmwareURL(text string) string {
+	best := ""
+	for _, u := range firmwareFileRe.FindAllString(text, -1) {
+		lu := strings.ToLower(u)
+		if !strings.Contains(lu, "gravastar") && !strings.Contains(lu, "amazonaws") && !strings.Contains(lu, "cloudfront") {
+			continue
+		}
+		if strings.Contains(lu, "firmware") || strings.Contains(lu, "update") || strings.Contains(lu, "k98") {
+			return u
+		}
+		if best == "" {
+			best = u
+		}
+	}
+	return best
+}
+
+// validFirmwareZip reports whether data looks like a zip archive.
+func validFirmwareZip(data []byte) bool {
+	return len(data) > 4 && data[0] == 'P' && data[1] == 'K' && data[2] == 3 && data[3] == 4
+}
