@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/hex"
 	"fmt"
+	"math"
 	"strings"
 )
 
@@ -457,4 +458,59 @@ func decodeRead(q readQuery, data []byte) string {
 	default:
 		return fmt.Sprintf("raw=%s", hexBytes(data))
 	}
+}
+
+// Software effects (Dragon/Epo/Light Dance, ids 99-143) are not
+// native firmware modes; like Reza's v1.2 build they map onto the
+// closest native effect per zone with a representative hue.
+// Map: id -> {mainMode, sideMode, hueDegrees} (mirrors SW_FX_MAP).
+var softwareEffectMap = map[int][3]int{
+	99: {3, 2, 0}, 100: {10, 1, 0}, 101: {2, 4, 0}, 102: {4, 5, 45}, 103: {11, 4, 200},
+	110: {1, 3, 300}, 111: {8, 5, 240}, 112: {14, 1, 140}, 113: {3, 2, 140}, 114: {8, 5, 20},
+	115: {13, 1, 280}, 116: {16, 5, 180}, 117: {14, 3, 0}, 118: {10, 1, 200}, 119: {7, 4, 210},
+	120: {6, 2, 0}, 121: {1, 3, 45}, 122: {10, 1, 120}, 123: {5, 4, 210}, 124: {14, 1, 160},
+	125: {17, 2, 320}, 130: {15, 5, 0}, 131: {4, 5, 30}, 132: {10, 1, 190}, 133: {8, 5, 240},
+	134: {9, 4, 200}, 135: {14, 1, 0}, 136: {6, 2, 0}, 137: {11, 4, 190}, 140: {7, 1, 200},
+	141: {4, 3, 0}, 142: {2, 4, 280}, 143: {7, 4, 210},
+}
+
+func hsvRGB(hue float64) [3]int {
+	h := math.Mod(hue, 360) / 60
+	x := 1 - math.Abs(math.Mod(h, 2)-1)
+	var r, g, b float64
+	switch {
+	case h < 1:
+		r, g = 1, x
+	case h < 2:
+		r, g = x, 1
+	case h < 3:
+		g, b = 1, x
+	case h < 4:
+		g, b = x, 1
+	case h < 5:
+		r, b = x, 1
+	default:
+		r, b = 1, x
+	}
+	return [3]int{int(r*255 + .5), int(g*255 + .5), int(b*255 + .5)}
+}
+
+// softwareEffectNative converts a software effect id to the native
+// lighting record written to the given zone.
+func softwareEffectNative(id, zone, brightPct, speedPct int) (lightingRecord, error) {
+	m, ok := softwareEffectMap[id]
+	if !ok {
+		return lightingRecord{}, fmt.Errorf("unknown software effect %d", id)
+	}
+	mode := m[0]
+	maxBright := 20
+	if zone == 6 {
+		mode, maxBright = m[1], 4
+	} else if zone != 1 {
+		return lightingRecord{}, fmt.Errorf("unsupported lighting zone %d", zone)
+	}
+	rec := lightingRecord{Mode: mode, Mix: lightingMixFor(mode, zone == 1, zone),
+		RGB: hsvRGB(float64(m[2])), Brightness: pctToStep(brightPct, maxBright),
+		Speed: pctToStep(speedPct, 4)}
+	return rec, validateLighting(rec, zone, false)
 }
