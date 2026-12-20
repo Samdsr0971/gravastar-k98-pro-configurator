@@ -986,6 +986,14 @@ func (a *app) dispatch(action, payload string) string {
 		go a.monitorTransports()
 
 	case "softwareEffect":
+		// Record Sync (and the current zone/mode) in backend state:
+		// without this, the next state event carried the old
+		// syncSide=false and the UI toggle snapped back off, so
+		// Side Light Sync could never be turned on with a
+		// Dragon/Epo/Light Dance effect selected.
+		a.lightZone, a.effectMode = p.Zone, p.Mode
+		a.brightPct, a.speedPct = p.Bright, p.Speed
+		a.syncSide = p.Sync
 		a.applySoftwareEffect(p.Mode, p.Zone, p.Bright, p.Speed, p.Sync)
 	case "factoryReset":
 		a.runAsync(func() error {
@@ -1302,6 +1310,7 @@ func displayLibraryDir() string {
 // the key zone, the side zone gets its own mapped native mode too
 // (e.g. 115 -> keys mode 13, side mode 1), never the raw id.
 func (a *app) applySoftwareEffect(mode, zone, bright, speed int, syncSide bool) {
+	a.syncSide = syncSide
 	a.runAsync(func() error {
 		conn, err := a.requireConn()
 		if err != nil {

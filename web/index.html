@@ -909,7 +909,7 @@ function startLightDance(){
  else danceTimer=1;
 }
 function applyLighting(){
- if(effectMode>=99){saveLightCache();refreshKbGlow();startLightDance();return}
+ if(effectMode>=99){syncPending=syncSide;saveLightCache();refreshKbGlow();startLightDance();return}
  stopLightDance();
  normalizeSyncFx();saveLightCache();refreshKbGlow();
  const payload=lightingPayload();markLightingPending(payload);
@@ -1261,7 +1261,7 @@ function renderLighting(){
  const randOff=randomDisabledJS(effectMode,lightZone);if(randOff)randomC=false;
  $('randomCard').innerHTML=toggleHTML('randT',t('random_color'),randomC);
  $('randT').disabled=randOff;$('randomCard').style.opacity=randOff?.45:1;
- if($('syncT'))$('syncT').onchange=e=>{syncSide=e.target.checked;normalizeSyncFx();renderLighting();applyLighting();refreshKbGlow()};
+ if($('syncT'))$('syncT').onchange=e=>{syncSide=e.target.checked;syncPending=syncSide;normalizeSyncFx();renderLighting();applyLighting();refreshKbGlow()};
  $('randT').onchange=e=>{randomC=e.target.checked;applyLighting()};
  const br=$('brightR'),sp=$('speedR');
  // Device steps: key brightness 0..20, side brightness 0..4, speed

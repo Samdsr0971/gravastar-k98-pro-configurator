@@ -1,3 +1,9 @@
+# v1.2.3 — اصلاح دکمه Side Light Sync / Side Light Sync toggle fix
+
+دکمه‌ی Side Light Sync با افکت‌های Dragon/Epo/Light Dance روشن نمی‌ماند: وضعیت Sync در بک‌اند ثبت نمی‌شد و رویداد وضعیت بعدی آن را خاموش برمی‌گرداند. حالا هم رابط کاربری وضعیت در انتظار را نگه می‌دارد و هم بک‌اند Sync را ثبت می‌کند و با روشن بودن آن نور کناری هم نوشته می‌شود. آماده‌ی تست رضاست.
+
+The Side Light Sync toggle would not stay on with Dragon/Epo/Light Dance effects: backend state never recorded Sync, so the next state event reverted it. The UI now holds the pending state and the backend records Sync and writes the side zone when on. Ready for Reza's test.
+
 # Key Remapping — پالت Basic مثل عکس مرجع / Basic palette like reference photo
 
 پالت Basic در Key Remapping مثل عکس دوم رضا شد: پنل خیلی تیره، تب Basic زرد و بقیه‌ی تب‌ها تیره، آیکن راهنمای لوزی، Search keys بالا-راست، کلیدهای مشکی جمع‌وجور سمت چپ با فاصله‌های عکس، خوشه‌ی PRTSC/LOCK/PAUSE و INS/HOME/PGUP و DEL/END/PGDN، نامپد با + و Enter بلند، کلیدهای جهت‌دار و فضای خالی تیره در سمت راست. جستجو و ریمپ مثل قبل کار می‌کند. آماده‌ی تست رضاست؛ تا کنار عکس نگذارد ادعای دقیقاً یکی بودن نمی‌کنیم.
