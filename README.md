@@ -1,4 +1,16 @@
+# v1.2.0.0 — GravaStar Mercury K98 Pro
+
+تغییرات نسخه‌ی ۱٫۲ رضا روی سورس اعمال شد: افکت‌های نرم‌افزاری Dragon/Epo/Light Dance، رابط ۱۲زبانه، Factory Reset با تأیید، دانلود و اجرای آپدیتر رسمی فریم‌ویر، مسیر دانگل با فیلتر ACK و زمان انتظار بیشتر، نام و نسخه‌ی 1.2.0.0.
+
+v1.2 changes applied to source: Dragon/Epo/Light Dance software effects, 12-language UI, confirmed Factory Reset, official firmware updater download/launch, dongle ACK filtering, name/version 1.2.0.0. Hardware behaviour still needs Reza's keyboard test.
+
 # GravaStar K98 Pro — برنامه‌ی بومی آفلاین / Native Offline App
+
+## امضای دیجیتال، اطلاعات نسخه و گیت / Code signature, version info & git
+
+- **فارسی:** برنامه حالا اطلاعات نسخه دارد (راست‌کلیک روی فایل ← Properties ← Details: نسخه‌ی فایل و محصول 1.0.0.0، نام محصول، توضیح و نام شرکت) و با یک گواهی **خودامضا** (self-signed) به نام Reza (Samdsr0971) امضا شده و مهر زمانی هم دارد؛ در Properties ← Digital Signatures امضا دیده می‌شود. صادقانه: چون گواهی از یک مرجع معتبر (CA) خریده نشده، ویندوز هنوز آن را «ناشر ناشناس» می‌داند و ممکن است SmartScreen هشدار بدهد (More info ← Run anyway)؛ برای حذف کامل هشدار باید گواهی معتبر code signing خرید یا از SignPath برای پروژه‌های متن‌باز استفاده کرد. اگر فایل `codesign-public.cer` را در ویندوز به‌عنوان Trusted Root نصب کنی، روی همان کامپیوتر امضا معتبر شناخته می‌شود. سورس هم حالا مخزن گیت محلی دارد (`.gitignore` فایل‌های اجرایی، زیپ، لاگ، داده‌ی شخصی و کلید خصوصی امضا را کنار می‌گذارد؛ کلید خصوصی هرگز داخل گیت نیست). اسکریپت `build.sh` بیلد + اطلاعات نسخه + امضا را انجام می‌دهد.
+- **English:** The app now carries version info (right-click the file -> Properties -> Details: file/product version 1.0.0.0, product name, description, company) and is signed with a **self-signed** certificate in the name Reza (Samdsr0971), with an RFC3161 timestamp; the signature shows under Properties -> Digital Signatures. Honestly: because the certificate is not from a trusted CA, Windows still treats the publisher as unknown and SmartScreen may warn (More info -> Run anyway); removing the warning entirely requires a purchased code-signing certificate or SignPath for open-source projects. Installing `codesign-public.cer` as a Trusted Root on a PC makes the signature validate on that PC. The source is now a local git repository (`.gitignore` excludes EXEs, zip, logs, personal data and the private signing key; the private key is never in git). `build.sh` does build + version info + signing.
+
 
 ## انتخاب‌گر USB / دانگل و سوییچ خودکار به USB / USB–dongle selector & auto-switch to USB
 
