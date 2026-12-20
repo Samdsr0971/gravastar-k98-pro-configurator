@@ -977,6 +977,37 @@ func (a *app) dispatch(action, payload string) string {
 	case "checkUpdates":
 		go a.checkForUpdates()
 		go a.monitorTransports()
+
+	case "softwareEffect":
+		zone, mode, bright, speed := p.Zone, p.Mode, p.Bright, p.Speed
+		a.runAsync(func() error {
+			conn, err := a.requireConn()
+			if err != nil {
+				return err
+			}
+			rec, err := softwareEffectNative(mode, zone, bright, speed)
+			if err != nil {
+				return err
+			}
+			a.logf("Software effect %d -> native zone %d mode %d", mode, zone, rec.Mode)
+			return a.writeLightingZone(conn, zone, rec)
+		})
+	case "factoryReset":
+		a.runAsync(func() error {
+			conn, err := a.requireConn()
+			if err != nil {
+				return err
+			}
+			tx, err := factoryResetPacket()
+			if err != nil {
+				return err
+			}
+			a.logf("Factory reset confirmed in UI; sending cmd 0x11 type 0")
+			a.sendWrite(conn, tx, "factory reset")
+			return nil
+		})
+	case "downloadUpdate":
+		go a.downloadAndLaunchUpdate()
 	case "openFirmwarePage":
 		if err := openExternal(officialK98ProURL); err != nil {
 			out["ok"] = false
