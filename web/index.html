@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="fa" dir="ltr"><head><meta charset="utf-8"><title>GravaStar K98 Pro</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>GravaStar Mercury K98 Pro</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,Vazirmatn,"Segoe UI",Tahoma,sans-serif}
-body{background:#0a0e10;color:#eef3f3;display:flex;height:100vh;overflow:hidden;font-size:14px;direction:ltr;text-align:left;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Source Han Sans CN",Poppins,Vazirmatn,"Segoe UI",Tahoma,sans-serif}
+body{background:#101314;color:#eef3f3;display:flex;height:100vh;overflow:hidden;font-size:14px;direction:ltr;text-align:left;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#39454a;border-radius:5px}::-webkit-scrollbar-track{background:#0a0e10}
-#sidebar{width:222px;min-width:222px;background:linear-gradient(180deg,#1d282d,#182227);border-right:1px solid #2b383e;display:flex;flex-direction:column;padding:18px 0 12px}
-.brand{font-size:22px;font-weight:600;padding:0 20px 14px;letter-spacing:0;display:flex;align-items:center;gap:9px}.brand img{width:30px;height:30px;filter:invert(1)}
+#sidebar{width:205px;min-width:205px;background:#141a1f;border-right:1px solid #282f33;display:flex;flex-direction:column;padding:18px 0 12px}
+.brand{font-size:26px;font-weight:600;padding:0 20px 14px;letter-spacing:0;display:flex;align-items:center;gap:9px}.brand img{width:36px;height:36px;filter:invert(1)}
 .brand span{color:#fff}
-#profileSel{margin:0 14px 16px;background:#090d0f;color:#d9f527;border:1px solid #000;border-radius:6px;padding:10px 12px;display:flex;justify-content:space-between;cursor:pointer;font-weight:600}
-.menuTitle{padding:2px 20px 8px;color:#c9d2d4;font-weight:700}
-.menuItem{display:flex;align-items:center;gap:12px;padding:11px 14px;margin:2px 10px;border-radius:3px;cursor:pointer;color:#e8eeee;font-size:14.5px;font-weight:500}
-.menuItem svg{width:18px;height:18px;flex:none;opacity:.92}
+#profileSel{margin:0 14px 18px;font-size:16px;background:#090d0f;color:#c3ff00;border:1px solid #000;border-radius:6px;padding:14px 14px;display:flex;justify-content:space-between;cursor:pointer;font-weight:600}
+.menuTitle{padding:2px 20px 10px;font-size:16px;color:#c9d2d4;font-weight:700}
+.menuItem{display:flex;align-items:center;gap:13px;padding:14px 15px;margin:4px 10px;border-radius:3px;cursor:pointer;color:#e8eeee;font-size:17px;font-weight:600;white-space:nowrap}
+.menuItem svg{width:24px;height:24px;flex:none;opacity:.92}
 .menuItem:hover{background:#242f34}
-.menuItem.active{background:#d9f527;color:#141c1e;font-weight:700}
+.menuItem.active{background:#c3ff00;color:#141c1e;font-weight:700}
 .sideFoot{margin-top:auto;padding:12px 16px;color:#9aa8ac;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #langBtn{background:transparent;color:#9aa8ac;border:0;padding:4px 2px;cursor:pointer;font-size:12px}#langBtn:hover{color:#fff}
-#main{flex:1;display:flex;flex-direction:column;min-width:0;background:#0b0f11}
+#main{flex:1;display:flex;flex-direction:column;min-width:0;background:#0e1216}
 #topbar{display:flex;align-items:center;gap:14px;padding:12px 22px 4px}
 #topbar .dev{font-size:18px;font-weight:700}
 #topbar .wired{color:#c9d2d4}
@@ -32,7 +32,7 @@ body{background:#0a0e10;color:#eef3f3;display:flex;height:100vh;overflow:hidden;
 .feedback:hover{color:#fff}
 .spacer{flex:1}
 .btn{background:#323e43;color:#fff;border:1px solid #3c484e;border-radius:6px;padding:8px 16px;cursor:pointer;font-size:14px}
-.btn:hover{background:#3a474d}.btn.primary{background:#d9f527;color:#141c1e;font-weight:800;border-color:#d9f527}
+.btn:hover{background:#3a474d}.btn.primary{background:#c3ff00;color:#141c1e;font-weight:800;border-color:#c3ff00}
 .btn.danger{background:#5a3436;border-color:#7a4448}.btn:disabled{opacity:.45;cursor:not-allowed}
 #kbWrap{flex:1 1 auto;min-height:170px;padding:0 18px;width:100%;display:flex;align-items:center;justify-content:center}
 #kbStage{position:relative;width:min(1600px,100%);aspect-ratio:1086/380;margin:0 auto}
@@ -44,9 +44,9 @@ body[data-page="advanced"] #kbStage{width:min(1600px,100%,calc((100vh - 525px)*2
 #tft{position:absolute;left:78.85%;top:13.4%;width:9.35%;height:10.2%;background:#05090c;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e9e7ff;font-size:clamp(8px,.92vw,13px);font-weight:600;letter-spacing:.5px;line-height:1.15;text-shadow:0 0 6px #7a6cff88;overflow:hidden;border-radius:2px}
 #tft .tftDate{font-size:.62em;color:#9db4ff;letter-spacing:1px}
 #tft img{width:100%;height:100%;object-fit:cover}
-#knob{width:74px;height:74px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#5a666a,#141c1e 70%);border:3px solid #000;box-shadow:inset 0 0 0 6px #2e3a3e,0 4px 14px #000a;position:relative}#knob:after{content:'';position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;background:#d9f527;border-radius:2px}
-.key{position:absolute;background:#0a0d0f;border:1px solid #cfd8da;border-radius:3px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1.05vw,13px);cursor:pointer;user-select:none;white-space:nowrap;overflow:hidden}
-.key:hover{border-color:#d9f527;color:#d9f527}.key.flash{background:#2f9e44!important;border-color:#37d67a!important;color:#fff!important;box-shadow:0 0 14px #37d67a99}.key.sel{background:#05090c;color:#fff;font-weight:700;border:2px solid #c6f542;box-shadow:inset 0 0 0 1px #c6f542}
+#knob{width:74px;height:74px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#5a666a,#141c1e 70%);border:3px solid #000;box-shadow:inset 0 0 0 6px #2e3a3e,0 4px 14px #000a;position:relative}#knob:after{content:'';position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;background:#c3ff00;border-radius:2px}
+.key{position:absolute;background:#14171b;border:1px solid #454f55;border-radius:2px;color:#eef2f2;display:flex;align-items:center;justify-content:center;font-size:clamp(9px,1.1vw,15px);font-weight:500;cursor:pointer;user-select:none;white-space:nowrap;overflow:hidden}
+.key:hover{border-color:#c3ff00;color:#c3ff00}.key.flash{background:#2f9e44!important;border-color:#37d67a!important;color:#fff!important;box-shadow:0 0 14px #37d67a99}.key.sel{background:#14171b;color:#fff;font-weight:600;border:1px solid #fff;box-shadow:none}
 body[data-page="lighting"] .key{pointer-events:none;cursor:default;transition:background-color .1s linear,border-color .1s linear,box-shadow .1s linear}
 body[data-page="lighting"] .key:hover{border-color:#cfd8da;color:#fff}
 /* Live lighting preview on the decorative keyboard (Lighting page):
@@ -57,27 +57,27 @@ body[data-page="lighting"] .key:hover{border-color:#cfd8da;color:#fff}
 #kbSideGlow{inset:.9% .45%;padding:7px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;filter:blur(1.5px)}
 body[data-page="lighting"] #kbUnderGlow,body[data-page="lighting"] #kbSideGlow{opacity:1}
 #tabsBar{display:flex;gap:18px;align-items:center;justify-content:center;padding:14px 28px 2px;width:100%;flex-wrap:wrap}
-#tabsBar .seg{border-radius:4px;padding:0;gap:0;overflow:hidden;background:#323e43}
-#tabsBar .seg button{padding:10px 20px;border-radius:0;font-size:15px;white-space:nowrap}
-#osSeg button.active{background:#d9f527;color:#141c1e;font-weight:700}
+#tabsBar .seg{border-radius:2px;padding:0;gap:0;overflow:hidden;background:#282f33}
+#tabsBar .seg button{padding:9px 22px;border-radius:0;font-size:15px;white-space:nowrap;color:#d7dee0}
+#osSeg button.active{background:#c3ff00;color:#141c1e;font-weight:700}
 #layerSeg{overflow:visible}
 #layerSeg button{position:relative;line-height:1.15}
 #layerSeg button:first-child{border-radius:4px 0 0 4px;max-width:86px;white-space:normal}
 #layerSeg button:last-child{border-radius:0 4px 4px 0}
-#layerSeg button.active{background:#090d0f;color:#fff;font-weight:700}
+#layerSeg button.active{background:#0e1216;color:#fff;font-weight:700}
 #layerSeg button[data-tip]:hover:after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#2b363b;border:1px solid #46545a;color:#fff;font-size:12.5px;font-weight:400;padding:5px 10px;border-radius:3px;white-space:nowrap;z-index:5;pointer-events:none}
-.key.small{font-size:clamp(7px,.8vw,11px);font-weight:600}
+.key.small{font-size:clamp(8px,.85vw,12px);font-weight:500}
 .key.icon{font-size:clamp(10px,1.25vw,17px)}
-#tabsBar .btn{background:#323e43;border:0;border-radius:4px;padding:10px 22px;font-size:15px;white-space:nowrap}
+#tabsBar .btn{background:#282f33;border:0;border-radius:2px;padding:9px 22px;font-size:15px;white-space:nowrap;color:#eef2f2}
 #tabsBar .btn:hover{background:#3a474d}
 #tabsDivider{color:#5a6a6f;font-size:18px}
 .seg{display:flex;background:#323e43;border-radius:7px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{background:transparent;border:0;color:#eef4f4;padding:7px 16px;border-radius:5px;cursor:pointer;font-size:14px}
-.seg button.active{background:#d9f527;color:#141c1e;font-weight:700}
-#selKey{color:#d9f527;font-size:13px}
+.seg button.active{background:#c3ff00;color:#141c1e;font-weight:700}
+#selKey{color:#c3ff00;font-size:13px}
 #pages{flex:0 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;padding:8px 22px 12px}
 #page-lighting .card{margin-bottom:0}
-.page{display:none;width:100%;min-width:0}.page.active{display:block;animation:fade .18s ease;background:#141b1f;border:1px solid #2c383e;border-radius:2px;padding:14px}
+.page{display:none;width:100%;min-width:0}.page.active{display:block;animation:fade .18s ease;background:#282f33;border:1px solid #333d42;border-radius:2px;padding:18px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .card{min-width:0;background:#263136;border:1px solid #39474d;border-radius:2px;padding:16px 18px;margin-bottom:14px}
 .card h3{font-size:18px;font-weight:600;color:#fff;margin-bottom:12px;letter-spacing:.1px}.desc{color:#b8c4c7;font-size:13px;margin-bottom:12px;line-height:1.7}
@@ -92,9 +92,9 @@ body[data-page="lighting"] #kbUnderGlow,body[data-page="lighting"] #kbSideGlow{o
 .toggle{position:relative;width:52px;height:28px;flex:none;cursor:pointer}
 .toggle input{display:none}.toggle i{position:absolute;inset:0;background:#4d585c;border-radius:20px;transition:.2s}
 .toggle i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#141c1e;transition:.2s}
-.toggle input:checked+i{background:#d9f527}.toggle input:checked+i:after{left:27px}
-input[type=range]{-webkit-appearance:none;flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#e3f526 var(--p,50%),#39454a var(--p,50%));cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#e3f526;border:2px solid #e3f526;box-shadow:0 1px 5px #000}
+.toggle input:checked+i{background:#c3ff00}.toggle input:checked+i:after{left:27px}
+input[type=range]{-webkit-appearance:none;flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#c3ff00 var(--p,50%),#39454a var(--p,50%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#c3ff00;border:2px solid #c3ff00;box-shadow:0 1px 5px #000}
 .pct{color:#fff;font-weight:800;min-width:48px}
 #colorBox{position:relative;width:100%;height:158px;border-radius:2px;cursor:crosshair;border:1px solid #46545a;margin-bottom:12px;touch-action:none;user-select:none;-webkit-user-select:none}
 #colorHandle{position:absolute;width:13px;height:13px;border-radius:3px;transform:translate(-50%,-50%) rotate(45deg);background:transparent;border:2px solid #fff;box-shadow:0 0 0 1px #141c1e,0 1px 5px #000a;pointer-events:none}
@@ -110,24 +110,24 @@ input[type=text],input[type=number],select{max-width:100%;background:#1a2226;col
    spare space above/below instead of opening a large gap in between. */
 body[data-page="display"] #pages{flex:1 1 auto;display:flex;overflow-y:auto;padding:6px 22px 12px}
 #page-display.active{display:flex;flex-direction:column;flex:1;min-height:100%;background:transparent;border:0;padding:0}
-.dispWrap{flex:none;width:min(820px,84%);margin:auto auto 0}
+.dispWrap{flex:none;width:min(900px,88%);margin:auto auto 0}
 .previewFrame{display:flex;gap:8px;align-items:stretch;background:#11181c;border:1px solid #2c383e;border-radius:12px;padding:8px}
-#preview{flex:1;min-width:0;aspect-ratio:428/142;background:#05090c;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#d9f527;font-size:34px;font-weight:800;overflow:hidden}
+#preview{flex:1;min-width:0;aspect-ratio:428/142;background:#05090c;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#c3ff00;font-size:34px;font-weight:800;overflow:hidden}
 #preview img{width:100%;height:100%;object-fit:cover;display:block}
 .knobPanel{width:76px;flex:none;border-radius:8px;background:linear-gradient(180deg,#101719,#1a2226 28%,#2b383e 50%,#1a2226 72%,#0d1316);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .knobPanel #knob{width:52px;height:42px;border-radius:9px;background:repeating-linear-gradient(180deg,#46545a 0 5px,#1a2226 5px 9px);border:2px solid #050708;box-shadow:inset 0 1px 0 #8b9a9e88,0 3px 10px #000a}
 .knobPanel #knob:after{left:50%;top:4px;width:3px;height:12px;margin-left:-1px}
-.dispBtns{display:flex;gap:8px;justify-content:center;margin:12px 0 0}
+.dispBtns{display:flex;gap:10px;justify-content:center;margin:16px 0 0}
 .dispBtns .btn{border-radius:4px;padding:9px 22px}
-.dispCards{flex:none;margin:36px 0 auto;min-height:min(460px,52vh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:12px;align-items:stretch;background:#11171a;border:1px solid #2c383e;border-radius:2px;padding:20px;overflow-y:auto}
-.dispCard{background:#1a2226;border:1px solid #303e44;border-radius:2px;padding:20px 22px 26px;margin-bottom:0;min-height:0}
-.dispCard h3{font-size:17px;margin-bottom:14px}
+.dispCards{flex:none;width:100%;margin:150px 0 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:stretch;background:#11171a;border:1px solid #2c383e;border-radius:2px;padding:24px;overflow-y:auto}
+.dispCard{background:#1a2226;border:1px solid #303e44;border-radius:2px;padding:32px 34px 36px;margin-bottom:0;min-height:0}
+.dispCard h3{font-size:28px;margin-bottom:26px}
 .dispCard h3 .dia{font-size:12px;color:#c9d2d4;margin-left:5px;vertical-align:2px}
-.gridTiles{display:grid;gap:12px;justify-content:start}
+.gridTiles{display:grid;gap:28px;justify-content:start}
 #presetTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 #customTiles{grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}
 .tile{background:#141c1e;border:1px solid #3c484e;border-radius:3px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;color:#eef4f4;text-align:center;padding:0;overflow:hidden;aspect-ratio:428/142}
-.tile:hover{border-color:#8b9a9e}.tile.sel{outline:2px solid #d9f527;outline-offset:-1px}.tile:disabled{opacity:.45;cursor:not-allowed}
+.tile:hover{border-color:#8b9a9e}.tile.sel{outline:2px solid #c3ff00;outline-offset:-1px}.tile:disabled{opacity:.45;cursor:not-allowed}
 .tile img{width:100%;height:100%;object-fit:cover;background:#05090c;display:block}
 #uploadTile{border:1px dashed #5a6a6f;background:transparent;padding:8px 6px}
 #uploadTile .plus{font-size:22px;line-height:1;font-weight:300}
@@ -137,15 +137,15 @@ body[data-page="display"] #pages{flex:1 1 auto;display:flex;overflow-y:auto;padd
 @media(max-width:950px){.dispCards{grid-template-columns:minmax(0,1fr)}#customTiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#customTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.knobPanel{width:64px}.knobPanel #knob{width:44px}.dispWrap{width:100%}}
 .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:12px}
-.pkey{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#151c1f;border:1px solid #3c484e;border-radius:6px;padding:12px 4px;text-align:center;cursor:pointer;font-size:13px}
-.pkey:hover{border-color:#d9f527}.pkey.sel{background:#d9f527;color:#141c1e;font-weight:800}
+.pkey{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#0e1216;border:1px solid #454f55;border-radius:2px;padding:14px 4px;text-align:center;cursor:pointer;font-size:14px;color:#eef2f2}
+.pkey:hover{border-color:#c3ff00}.pkey.sel{background:#c3ff00;color:#141c1e;font-weight:800}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:14px;align-items:start}
 .advCard{display:block;width:100%;text-align:left;background:#20282c;border:1px solid #3c484e;border-radius:4px;color:#fff;padding:14px;margin-bottom:10px;cursor:pointer}
 .advCard b{font-size:15px}.advCard p{color:#b8c4c7;font-size:12px;margin-top:4px;line-height:1.6}
-.advCard.active{background:#d9f527;color:#141c1e}.advCard.active p{color:#33413f}
+.advCard.active{background:#c3ff00;color:#141c1e}.advCard.active p{color:#33413f}
 .profileRow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#20282c;border:1px solid #3c484e;border-radius:4px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
-.profileRow.active{border-color:#d9f527;background:#2a353a}
-.badge{background:#d9f527;color:#141c1e;font-weight:800;border-radius:4px;padding:2px 8px;font-size:12px}
+.profileRow.active{border-color:#c3ff00;background:#2a353a}
+.badge{background:#c3ff00;color:#141c1e;font-weight:800;border-radius:4px;padding:2px 8px;font-size:12px}
 .profileRow .icons{margin-left:auto;color:#c9d2d4;letter-spacing:8px}
 .empty{text-align:center;color:#9aa8ac;padding:38px 0}.empty .big{font-size:52px;opacity:.6}
 #page-macros .card{padding:22px 26px 30px;min-height:360px;border-radius:2px;background:#313c42}
@@ -154,8 +154,20 @@ body[data-page="display"] #pages{flex:1 1 auto;display:flex;overflow-y:auto;padd
 #macroList .empty{padding:84px 0 64px;cursor:pointer;color:#e8eeee;font-size:15px}
 #macroList .empty .mascot{width:104px;height:104px;margin-bottom:14px}
 #logPre{background:#070a0b;border:1px solid #222b2f;border-radius:8px;padding:12px;height:300px;overflow:auto;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;direction:ltr;text-align:left}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#141a1cee;border:1px solid #d9f527;color:#fff;border-radius:8px;padding:10px 20px;display:none;z-index:9;max-width:80%}
-.note{color:#d9f527;font-size:13px;margin-top:8px;min-height:18px}
+#updateBar{display:none;align-items:center;gap:14px;background:linear-gradient(90deg,#2a3405,#1c2410);border-bottom:1px solid #c3ff00;color:#f2ffd0;padding:10px 22px;font-size:14.5px;font-weight:600}
+#updateBar.open{display:flex}
+#updateBar .spacer{flex:1}
+#updateBar button{background:#c3ff00;color:#141c1e;border:0;border-radius:3px;padding:8px 20px;font-weight:800;cursor:pointer;font-size:14px}
+#updateBar button:disabled{opacity:.55;cursor:wait}
+#updateBar .dismiss{background:transparent;color:#c9d2d4;font-size:20px;padding:2px 8px;font-weight:400}
+#factoryDlg{position:fixed;inset:0;background:rgba(5,8,9,.55);z-index:31;display:none;align-items:center;justify-content:center;padding:24px}
+#factoryDlg.open{display:flex}
+#factoryBox{background:#1a1f22;border:1px solid #e5484d;border-radius:6px;padding:26px 30px;max-width:460px;color:#edf0ef}
+#factoryBox h3{margin:0 0 12px;font-size:19px;color:#ff8f8f}
+#factoryBox p{color:#c9d2d4;line-height:1.8;margin:0 0 20px}
+#factoryBox .row{display:flex;gap:12px;justify-content:flex-end}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#141a1cee;border:1px solid #c3ff00;color:#fff;border-radius:8px;padding:10px 20px;display:none;z-index:9;max-width:80%}
+.note{color:#c3ff00;font-size:13px;margin-top:8px;min-height:18px}
 .warn{color:#ff9a9a;font-size:13px;line-height:1.7}
 #macroDlg{position:fixed;inset:0;background:#0a0e10;z-index:20;display:none;padding:30px 44px 22px}
 #macroDlg.open{display:flex;flex-direction:column}
@@ -165,7 +177,7 @@ body[data-page="display"] #pages{flex:1 1 auto;display:flex;overflow-y:auto;padd
 .recName{font-size:23px;font-weight:700}
 #recCount{background:#39454a;color:#fff;border-radius:3px;padding:3px 12px;font-size:16px;font-weight:600}
 .recPencil{background:none;border:0;color:#fff;font-size:19px;cursor:pointer;padding:2px 4px}
-.recPencil:hover{color:#d9f527}
+.recPencil:hover{color:#c3ff00}
 #recNameInput{display:none;width:200px;border-radius:2px}
 #macroDlg .topBtns{margin-left:auto;display:flex;gap:10px}
 #macroDlg .topBtns .btn{border-radius:2px;padding:11px 30px;background:#323e43;border:1px solid #46545a;font-size:15px}
@@ -179,15 +191,15 @@ body[data-page="display"] #pages{flex:1 1 auto;display:flex;overflow-y:auto;padd
 .spinWrap input::-webkit-outer-spin-button,.spinWrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .spinBtns{display:flex;flex-direction:column}
 .spinBtns button{flex:1;background:#141c1e;color:#fff;border:0;border-left:1px solid #46545a;width:30px;cursor:pointer;font-size:10px;line-height:1;padding:0}
-.spinBtns button:hover{background:#232d32;color:#d9f527}
+.spinBtns button:hover{background:#232d32;color:#c3ff00}
 #recSeq{flex:1;min-height:0;overflow-y:auto;padding-right:6px}
 #recSeq::-webkit-scrollbar{width:7px}
-#recSeq::-webkit-scrollbar-thumb{background:#d9f527;border-radius:0}
+#recSeq::-webkit-scrollbar-thumb{background:#c3ff00;border-radius:0}
 #recSeq::-webkit-scrollbar-track{background:#141b1f}
 .recEmpty{color:#9aa8ac;padding:44px 0;text-align:center;font-size:15px}
 .recRow{display:flex;align-items:center;gap:16px;background:#2b363b;padding:9px 14px;margin-bottom:7px}
 .recRow.dragging{opacity:.45}
-.recRow.dragOver{box-shadow:inset 0 2px 0 #d9f527}
+.recRow.dragOver{box-shadow:inset 0 2px 0 #c3ff00}
 .recDrag{color:#c9d2d4;cursor:grab;font-size:15px;letter-spacing:1px;user-select:none;padding:4px 2px}
 .recDrag:active{cursor:grabbing}
 .recKey{background:#05090c;color:#fff;min-width:190px;height:42px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;padding:0 14px}
@@ -204,7 +216,7 @@ body[data-page="display"] #pages{flex:1 1 auto;display:flex;overflow-y:auto;padd
 .macroRow .mname{font-weight:600;font-size:15px;word-break:break-all}
 .macroRow .mevents{color:#c9d2d4;font-size:12.5px}
 .macroDots{margin-left:auto;background:none;border:0;color:#fff;font-size:19px;font-weight:800;cursor:pointer;padding:2px 10px;letter-spacing:2px;line-height:1}
-.macroDots:hover{color:#d9f527}
+.macroDots:hover{color:#c3ff00}
 .macroMenu{position:absolute;top:calc(100% + 2px);right:8px;background:#1d4e79;min-width:170px;z-index:6;box-shadow:0 10px 26px rgba(0,0,0,.5);padding:6px 0}
 .macroMenu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;font-size:15px;padding:9px 18px;cursor:pointer}
 .macroMenu button:hover{background:#2a6396}
@@ -234,19 +246,19 @@ body[data-page="display"] #pages{flex:1 1 auto;display:flex;overflow-y:auto;padd
 .ktTiles{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .ktTile{min-width:52px;height:52px;padding:0 10px;background:#0a0d0f;border:1px solid #cfd8da;border-radius:5px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;user-select:none;animation:fade .15s ease;transition:opacity .3s ease,transform .3s ease}
 .ktTile.wide{min-width:86px;font-size:13px}
-.ktTile.held{background:#d9f527;color:#141c1e;border-color:#d9f527;box-shadow:0 0 10px #d9f52766}
+.ktTile.held{background:#c3ff00;color:#141c1e;border-color:#c3ff00;box-shadow:0 0 10px #c3ff0066}
 .ktTile.fading{animation:ktFadeOut .3s ease forwards}
 @keyframes ktFadeOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(4px)}}
-.renameInput{background:#1a2226;border:1px solid #d9f527;border-radius:5px;color:#fff;padding:6px 9px;font-size:14px;width:200px}
+.renameInput{background:#1a2226;border:1px solid #c3ff00;border-radius:5px;color:#fff;padding:6px 9px;font-size:14px;width:200px}
 
 #applyDlg{position:fixed;inset:0;background:rgba(5,8,9,.55);z-index:30;display:none;align-items:center;justify-content:center}
 #applyDlg.open{display:flex}
 #applyBox{width:min(520px,86vw);background:#2b363b;border:1px solid #aeb9bc;border-radius:2px;padding:34px 42px 30px;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:center}
 #applyTitle{color:#fff;font-size:19px;font-weight:700;text-align:left;margin-bottom:22px}
-#applyPct{color:#d9f527;font-size:24px;font-weight:800;margin-bottom:16px}
+#applyPct{color:#c3ff00;font-size:24px;font-weight:800;margin-bottom:16px}
 #applyTrack{position:relative;height:5px;background:#c7d0d2;border-radius:3px}
-#applyFill{position:absolute;left:0;top:0;height:100%;width:0;background:#d9f527;border-radius:3px;transition:width .15s ease}
-#applyKnob{position:absolute;top:50%;left:0;width:15px;height:15px;border-radius:50%;background:#eef4d0;border:2px solid #d9f527;transform:translate(-50%,-50%);transition:left .15s ease}
+#applyFill{position:absolute;left:0;top:0;height:100%;width:0;background:#c3ff00;border-radius:3px;transition:width .15s ease}
+#applyKnob{position:absolute;top:50%;left:0;width:15px;height:15px;border-radius:50%;background:#eef4d0;border:2px solid #c3ff00;transform:translate(-50%,-50%);transition:left .15s ease}
 #applyErr{display:none;color:#ffb4b4;font-size:13px;line-height:1.7;margin-top:18px;word-break:break-word}
 #applyClose{display:none;margin-top:20px}
 #applyDlg.failed #applyPct{color:#ff8f8f}
@@ -266,7 +278,7 @@ body.sideCollapsed .brand span{display:none}
 body.sideCollapsed #profileSel{margin:0 10px 16px;padding:10px 0;justify-content:center}
 body.sideCollapsed #profileSel .profTxt,body.sideCollapsed #profileSel .profChev{display:none}
 body.sideCollapsed .menuTitle{text-align:center;padding:2px 0 8px}
-body.sideCollapsed .menuItem{justify-content:center;margin:2px 8px;padding:11px 0}
+body.sideCollapsed .menuItem{justify-content:center;margin:5px 8px;padding:15px 0}
 body.sideCollapsed .menuItem span{display:none}
 body.sideCollapsed .sideFoot{flex-direction:column;justify-content:center;gap:14px;padding:12px 0}
 body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
@@ -295,7 +307,7 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 .advTileWrap{text-align:center;color:#c9d2d4;font-size:13px}
 .advTile{width:64px;height:64px;margin:0 auto 10px;background:#232d32;border:1px dashed #7c8a8e;border-radius:5px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;padding:2px;text-align:center}
 .advTile.filled{border-style:solid;background:#0a0d0f}
-.advTile.active{border-color:#d9f527;box-shadow:0 0 0 1px #d9f527}
+.advTile.active{border-color:#c3ff00;box-shadow:0 0 0 1px #c3ff00}
 .advWarn{margin-top:64px;background:#20282c;border-radius:2px;padding:14px 16px;color:#c9d2d4;font-size:12.5px;line-height:1.7;display:flex;gap:12px}
 .advWarn .dia{color:#fff;font-size:16px}
 .radioList{margin-top:26px;display:flex;flex-direction:column;gap:10px}
@@ -311,12 +323,13 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 .cfgRow .btn{margin-left:auto}
 /* Remapping palette like the screenshots */
 #palSeg{border-radius:2px;padding:0;gap:0;background:#232d32;overflow:hidden}
-#palSeg button{padding:10px 26px;border-radius:0;font-size:14.5px}
-#palSeg button.active{background:#d9f527}
-#page-remap .card{margin-bottom:0;padding:18px 22px 22px}
-#palSearch{border-radius:2px;background:#171f23;padding:9px 14px;width:210px}
-.palette.basicGrid{grid-template-columns:repeat(24,minmax(0,1fr));gap:7px}
-.palette.basicGrid .pkey{border-radius:2px;background:#11171a;padding:13px 1px;font-size:12.5px;display:flex;align-items:center;justify-content:center;min-height:46px}
+#palSeg button{padding:7px 17px;border-radius:0;font-size:14px}
+#palSeg button.active{background:#c3ff00}
+#page-remap .card{margin-bottom:0;padding:14px 18px 18px;background:#1b2229}
+#page-remap .card>.row{flex-wrap:nowrap}
+#palSearch{border-radius:2px;background:#1a1f22;padding:7px 12px;width:175px;flex:none}
+.palette.basicGrid{grid-template-columns:repeat(24,minmax(0,1fr));gap:9px;margin:12px 0 0;max-width:1291px}
+.palette.basicGrid .pkey{border-radius:2px;background:#0e1216;border-color:#454f55;padding:10px 0;font-size:14px;display:flex;align-items:center;justify-content:center;min-height:42px}
 .palette.combosGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr);grid-template-rows:minmax(0,1fr);gap:14px;align-items:stretch;overflow:hidden}
 .comboCustom{background:#1d252a;border:1px solid #2c383e;padding:16px 20px;min-height:0;overflow:hidden}
 .comboCustom .desc{margin-bottom:2px}.comboCustom .lbl{margin:6px 0 4px}
@@ -328,10 +341,10 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 .modBtn.sel{background:#05090c;color:#fff;font-weight:600;border-color:#e8eeee}
 .modBadge{position:absolute;top:0;right:0;background:#8b9a9e;color:#141c1e;font-size:11px;font-weight:700;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-bottom-left-radius:3px}
 #comboAdd{background:#323e43;color:#9aa8ac;border:1px solid #3c484e;border-radius:2px;padding:11px 44px;cursor:pointer}
-#comboAdd.ready{background:#d9f527;color:#141c1e;border-color:#d9f527;font-weight:800}
+#comboAdd.ready{background:#c3ff00;color:#141c1e;border-color:#c3ff00;font-weight:800}
 .otherKeys{display:flex;gap:12px;margin-top:12px}
 .otherKey{width:132px;height:60px;flex:none;border:1px dashed #7c8a8e;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;background:#171f23;font-weight:600;font-size:16px}
-.otherKey.waiting{border-color:#d9f527;background:#05090c}
+.otherKey.waiting{border-color:#c3ff00;background:#05090c}
 /* Select Key popup (Combos > Other Keys), like the site */
 #selectKeyDlg{position:fixed;inset:0;background:rgba(5,8,9,.45);z-index:25;display:none;align-items:center;justify-content:center;padding:24px}
 #selectKeyDlg.open{display:flex}
@@ -340,7 +353,7 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 #selectKeyClose{position:absolute;top:12px;right:18px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1;padding:2px 6px}
 #selectKeyGrid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:7px}
 #selectKeyGrid .pkey{background:#05090c;border:1px solid #5a6a6f;border-radius:2px;min-height:52px;padding:6px 1px;font-size:13px;display:flex;align-items:center;justify-content:center}
-#selectKeyGrid .pkey:hover{border-color:#d9f527}
+#selectKeyGrid .pkey:hover{border-color:#c3ff00}
 /* Notice dialog (Win/Mac switch), like the site */
 #noticeDlg{position:fixed;inset:0;background:rgba(5,8,9,.45);z-index:26;display:none;align-items:center;justify-content:center;padding:24px}
 #noticeDlg.open{display:flex}
@@ -348,7 +361,7 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 #noticeBox h3{font-size:19px;font-weight:700}
 #noticeClose{position:absolute;top:12px;right:18px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1;padding:2px 6px}
 #noticeText{font-size:16px;margin-top:44px}
-#noticeConfirm{margin-top:auto;align-self:flex-end;background:#d9f527;color:#141c1e;border:1px solid #d9f527;border-radius:2px;padding:11px 44px;cursor:pointer;font-weight:700}
+#noticeConfirm{margin-top:auto;align-self:flex-end;background:#c3ff00;color:#141c1e;border:1px solid #c3ff00;border-radius:2px;padding:11px 44px;cursor:pointer;font-weight:700}
 .comboPresets .pkey.customCombo{border-color:#5a6a6f;position:relative;overflow:visible}
 .comboDel{position:absolute;top:-10px;right:-10px;width:21px;height:21px;border-radius:50%;background:#8b9a9e;color:#fff;display:none;align-items:center;justify-content:center;font-size:14px;line-height:1;z-index:3;cursor:pointer;border:1px solid #5a6a6f}
 .comboPresets .pkey.customCombo:hover .comboDel{display:flex}
@@ -359,13 +372,13 @@ body.sideCollapsed #feedbackTxt,body.sideCollapsed #langBtn{display:none}
 /* Remap palette panel keeps one fixed height on every tab (site), so
    opening Combos / selecting never shifts the layout; Controls =
    square icon tiles. Longer palettes scroll inside the fixed box. */
-#page-remap .card{height:438px;min-height:438px}
-#palette{height:344px;min-height:344px;max-height:344px;align-content:start;overflow-y:auto;scrollbar-gutter:stable}
+#page-remap .card{height:auto;min-height:0}
+#palette{height:auto;min-height:0;max-height:344px;align-content:start;overflow-y:auto;scrollbar-gutter:stable}
 #palette.combosGrid{overflow:hidden}
 .palette.controlsGrid{grid-template-columns:repeat(auto-fill,64px);gap:10px;justify-content:start}
 .palette.controlsGrid .pkey{width:64px;height:64px;padding:0;border-radius:2px;background:#0a0d0f;border-color:#5a6a6f;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1}
 .palette.controlsGrid .pkey.fnKey{font-size:16px;font-weight:700}
-.palette.controlsGrid .pkey.sel{background:#0a0d0f;color:#fff;border:2px solid #d9f527}
+.palette.controlsGrid .pkey.sel{background:#0a0d0f;color:#fff;border:2px solid #c3ff00}
 /* Lighting page measured from the original site screenshots
    (image.png crop + full-page photos): frame #131618, cards #1a1f22
    with #272e33 border, site yellow #c3ff00, tab bar #282f33 with
@@ -382,8 +395,8 @@ body[data-page="lighting"] #pages{padding:0 18px 14px}
 #zoneSeg button{height:32px;padding:0 18px;font-size:15px;font-weight:600;color:#edf0ef;border-radius:1px}
 #zoneSeg button.active{background:#c3ff00;color:#101314}
 .lightCols{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1.38fr);gap:16px}
-#page-lighting .card{background:#1a1f22;border:1px solid #272e33;border-radius:2px;padding:22px 24px;min-height:396px;margin-bottom:0}
-#page-lighting .card h3{font-size:22px;font-weight:700;margin-bottom:20px;letter-spacing:0;color:#edf0ef}
+#page-lighting .card{background:#272e33;border:1px solid #3d464d;border-radius:4px;padding:14px 16px;min-height:328px;margin-bottom:0}
+#page-lighting .card h3{font-size:14px;font-weight:700;margin-bottom:20px;letter-spacing:0;color:#edf0ef}
 #page-lighting .gridFx{gap:12px}
 #page-lighting .fx{background:transparent;border:1px solid #2d3438;border-radius:1px;min-height:40px;height:40px;padding:0 13px;font-size:15px;font-weight:500;color:#edf0ef}
 #page-lighting .fx:hover{border-color:#59666b}
@@ -396,7 +409,7 @@ body[data-page="lighting"] #pages{padding:0 18px 14px}
 #syncCard b:after{content:'◇';margin-left:9px;color:#c9d2d4;font-size:13px}
 #page-lighting .toggle{width:58px;height:32px}
 #page-lighting .toggle i{background:#4d565b}
-#page-lighting .toggle i:after{left:3px;top:3px;width:26px;height:26px;background:#101314}
+#page-lighting .toggle i:after{left:3px;top:3px;width:26px;height:26px;background:#0e1216}
 #page-lighting .toggle input:checked+i{background:#c3ff00}
 #page-lighting .toggle input:checked+i:after{left:29px}
 .lightSetRow{margin-top:2px}.lightSetRow+.lightSetRow{margin-top:34px}
@@ -436,6 +449,8 @@ body[data-page="lighting"] #pages{padding:0 18px 14px}
 #page-lighting .presetGrid .swatch:hover{transform:scale(1.1);border-color:#fff}
 @media(max-width:1240px){.lightCols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:860px){.lightCols{grid-template-columns:minmax(0,1fr)}#page-lighting .card{min-height:0}}
+@media(max-width:1150px){#sidebar{width:212px;min-width:212px}.menuItem{font-size:16px;padding:14px 14px;gap:12px}.menuItem svg{width:23px;height:23px}.brand{font-size:22px}#topbar .dev{font-size:16px}}
+body{background:#101314;font-size:14px}#sidebar{background:#1a1f22}.card{background:#272e33;border-color:#3d464d}.menuItem{font-size:14px}
 </style></head><body>
 <aside id="sidebar">
  <div class="brand"><img id="brandLogo" alt=""><span>GravaStar</span></div>
@@ -445,7 +460,8 @@ body[data-page="lighting"] #pages{padding:0 18px 14px}
  <div class="sideFoot"><span class="feedback" onclick="showPage('log')" title="Feedback">▣ <span id="feedbackTxt">Feedback</span></span><button id="langBtn" onclick="toggleLang()"></button><button id="collapseBtn" onclick="toggleSidebar()" title="Collapse / Expand"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg></button></div>
 </aside>
 <div id="main">
- <div id="topbar"><span class="dev">K98 Pro</span><span class="wired" id="wiredWrap"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg><span class="connSeg" id="connSeg"><button id="connUSB" onclick="selectTransport('wired')">USB</button><button id="connDongle" onclick="selectTransport('2.4G')">2.4G</button></span><span id="wiredTxt"></span></span><span class="batt"><svg viewBox="0 0 34 18"><rect x="1" y="2" width="28" height="14" rx="3" fill="none" stroke="#8b9a9e" stroke-width="1.5"/><rect id="battFill" x="3" y="4" width="24" height="10" rx="1.5" fill="#37d67a"/><path d="M31.5 6v6" stroke="#8b9a9e" stroke-width="2.5" stroke-linecap="round"/><path d="M17 3.5 12.5 10h3L14 14.5 19.5 8h-3z" fill="#0b3d20"/></svg><span id="battTxt">--%</span></span><span style="color:#c9d2d4;cursor:pointer" onclick="showPage('settings')">⌄</span></div>
+ <div id="topbar"><span class="dev">GravaStar Mercury K98 Pro</span><span class="wired" id="wiredWrap"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg><span class="connSeg" id="connSeg"><button id="connUSB" onclick="selectTransport('wired')">USB</button><button id="connDongle" onclick="selectTransport('2.4G')">2.4G</button></span><span id="wiredTxt"></span></span><span class="batt"><svg viewBox="0 0 34 18"><rect x="1" y="2" width="28" height="14" rx="3" fill="none" stroke="#8b9a9e" stroke-width="1.5"/><rect id="battFill" x="3" y="4" width="24" height="10" rx="1.5" fill="#37d67a"/><path d="M31.5 6v6" stroke="#8b9a9e" stroke-width="2.5" stroke-linecap="round"/><path d="M17 3.5 12.5 10h3L14 14.5 19.5 8h-3z" fill="#0b3d20"/></svg><span id="battTxt">--%</span></span><span style="color:#c9d2d4;cursor:pointer" onclick="showPage('settings')">⌄</span></div>
+ <div id="updateBar"><span id="updateBarTxt"></span><span class="spacer"></span><button id="updateBarBtn" onclick="call('downloadUpdate')"></button><button class="dismiss" onclick="dismissUpdateBar()" title="×">×</button></div>
  <div id="kbWrap"><div id="kbStage">
    <img id="kbBase" alt="">
    <div id="kbUnderGlow"></div><div id="kbSideGlow"></div>
@@ -467,10 +483,11 @@ body[data-page="lighting"] #pages{padding:0 18px 14px}
 <div id="applyTrack"><div id="applyFill"></div><div id="applyKnob"></div></div>
 <div id="applyErr"></div><button class="btn" id="applyClose" onclick="closeApplyDlg()"></button></div></div>
 <div id="macroDlg"></div>
+<div id="factoryDlg"><div id="factoryBox"><h3 id="factoryTitle"></h3><p id="factoryBody"></p><div class="row"><button class="btn" id="factoryCancel" onclick="closeFactoryDlg()"></button><button class="btn danger" id="factoryOk" onclick="doFactoryReset()"></button></div></div></div>
 <div id="noticeDlg"><div id="noticeBox"><h3 id="noticeTitle">Notice</h3><button id="noticeClose" title="Close">×</button><div id="noticeText">Switch system?</div><button id="noticeConfirm">Confirm</button></div></div>
 <div id="selectKeyDlg"><div id="selectKeyBox"><h3 id="selectKeyTitle">Select Key</h3><button id="selectKeyClose" title="Close">×</button><div id="selectKeyGrid"></div></div></div>
 <script>
-let S=null,ST=null,lang=0,page='lighting',selKey=1,layer=0,osMac=false,lightZone=1,effectMode=11;
+let S=null,ST=null,lang=1,page='lighting',selKey=1,layer=0,osMac=false,lightZone=1,effectMode=11;
 let rgb=[150,174,227],bright=60,speed=25,syncSide=false,randomC=false,recent=[];
 // Per-zone lighting state: Key Backlight (1) and Side Light (6)
 // each keep their own effect/colour/brightness/speed. Sharing one
@@ -490,7 +507,7 @@ let lightPending={1:null,6:null},lightTimers={1:null,6:null},syncPending=null;
 const SYNC_FX_MODES=[0,1,2,3,10];
 function syncFxAllowed(mode){return SYNC_FX_MODES.includes(mode)}
 function syncFxFallback(mode){return syncFxAllowed(mode)?mode:(mode===19?1:3)}
-function normalizeSyncFx(){
+function normalizeSyncFx(){if(effectMode>=99)return;
  if(!syncSide)return;
  if(lightCache[1]&&!syncFxAllowed(lightCache[1].mode))lightCache[1].mode=syncFxFallback(lightCache[1].mode);
  if(lightZone===1&&!syncFxAllowed(effectMode))effectMode=syncFxFallback(effectMode);
@@ -515,7 +532,10 @@ other:'<path d="M12 3l8 5v8l-8 5-8-5V8z"/><circle cx="12" cy="12" r="3"/>',
 settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
 log:'<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/>'};
 const menuDef=[['lighting','menu_lighting'],['display','menu_display'],['remap','menu_remap'],['advanced','menu_advanced'],['macros','menu_macros'],['profiles','menu_profiles'],['other','menu_other']];
-function t(k){return ST&&ST.strings[k]?ST.strings[k][lang]:k}
+const LANGS=[["en", "English"], ["fa", "فارسی"], ["ar", "العربية"], ["tr", "Türkçe"], ["ru", "Русский"], ["de", "Deutsch"], ["fr", "Français"], ["es", "Español"], ["zh", "中文"], ["ja", "日本語"], ["ko", "한국어"], ["uk", "Українська"]];
+const EXTRA_LANG={"ar": {"menu_settings": "إعدادات لوحة المفاتيح", "menu_lighting": "الإضاءة", "menu_display": "إعدادات الشاشة", "menu_remap": "إعادة تعيين المفاتيح", "menu_advanced": "المفاتيح المتقدمة", "menu_macros": "الماكرو", "menu_profiles": "الملفات الشخصية", "menu_other": "إعدادات أخرى", "profile": "الملف الداخلي", "connect": "توصيل لوحة المفاتيح", "key_backlight": "إضاءة المفاتيح", "side_light": "الإضاءة الجانبية", "side_sync": "مزامنة الإضاءة الجانبية", "random_color": "تغيير اللون العشوائي", "brightness": "السطوع", "speed": "السرعة", "color_settings": "إعدادات اللون", "presets": "الإعدادات المسبقة", "custom": "مخصص", "sync_time": "مزامنة الوقت", "apply": "تطبيق", "language": "اللغة", "basic_settings": "الإعدادات الأساسية", "firmware": "إصدار البرنامج الثابت", "update_fw": "تحديث البرنامج الثابت", "factory_reset": "إعادة ضبط المصنع"}, "tr": {"menu_settings": "Klavye Ayarları", "menu_lighting": "Aydınlatma", "menu_display": "Ekran Ayarları", "menu_remap": "Tuş Atama", "menu_advanced": "Gelişmiş Tuşlar", "menu_macros": "Makrolar", "menu_profiles": "Profiller", "menu_other": "Diğer Ayarlar", "profile": "Dahili Profil", "connect": "Klavyeyi Bağla", "key_backlight": "Tuş Aydınlatması", "side_light": "Yan Işık", "side_sync": "Yan Işık Senkronu", "random_color": "Rastgele Renk Değişimi", "brightness": "Parlaklık", "speed": "Hız", "color_settings": "Renk Ayarları", "presets": "Hazır Ayarlar", "custom": "Özel", "sync_time": "Saati Senkronize Et", "apply": "Uygula", "language": "Dil", "basic_settings": "Temel Ayarlar", "firmware": "Klavye Firmware Sürümü", "update_fw": "Firmware Güncelle", "factory_reset": "Fabrika Ayarlarına Dön"}, "ru": {"menu_settings": "Настройки клавиатуры", "menu_lighting": "Подсветка", "menu_display": "Настройки дисплея", "menu_remap": "Переназначение клавиш", "menu_advanced": "Расширенные клавиши", "menu_macros": "Макросы", "menu_profiles": "Профили", "menu_other": "Другие настройки", "profile": "Встроенный профиль", "connect": "Подключить клавиатуру", "key_backlight": "Подсветка клавиш", "side_light": "Боковая подсветка", "side_sync": "Синхронизация боковой подсветки", "random_color": "Случайная смена цвета", "brightness": "Яркость", "speed": "Скорость", "color_settings": "Настройки цвета", "presets": "Пресеты", "custom": "Пользовательский", "sync_time": "Синхронизация времени", "apply": "Применить", "language": "Язык", "basic_settings": "Основные настройки", "firmware": "Версия прошивки", "update_fw": "Обновить прошивку", "factory_reset": "Сброс к заводским"}, "de": {"menu_settings": "Tastatureinstellungen", "menu_lighting": "Beleuchtung", "menu_display": "Displayeinstellungen", "menu_remap": "Tastenbelegung", "menu_advanced": "Erweiterte Tasten", "menu_macros": "Makros", "menu_profiles": "Profile", "menu_other": "Weitere Einstellungen", "profile": "Internes Profil", "connect": "Tastatur verbinden", "key_backlight": "Tastenbeleuchtung", "side_light": "Seitenlicht", "side_sync": "Seitenlicht-Sync", "random_color": "Zufälliger Farbwechsel", "brightness": "Helligkeit", "speed": "Geschwindigkeit", "color_settings": "Farbeinstellungen", "presets": "Voreinstellungen", "custom": "Benutzerdefiniert", "sync_time": "Zeit synchronisieren", "apply": "Anwenden", "language": "Sprache", "basic_settings": "Grundeinstellungen", "firmware": "Firmware-Version", "update_fw": "Firmware aktualisieren", "factory_reset": "Werksreset"}, "fr": {"menu_settings": "Paramètres du clavier", "menu_lighting": "Éclairage", "menu_display": "Paramètres d'affichage", "menu_remap": "Remappage des touches", "menu_advanced": "Touches avancées", "menu_macros": "Macros", "menu_profiles": "Profils", "menu_other": "Autres paramètres", "profile": "Profil intégré", "connect": "Connecter le clavier", "key_backlight": "Rétroéclairage", "side_light": "Éclairage latéral", "side_sync": "Sync éclairage latéral", "random_color": "Changement de couleur aléatoire", "brightness": "Luminosité", "speed": "Vitesse", "color_settings": "Paramètres de couleur", "presets": "Préréglages", "custom": "Personnalisé", "sync_time": "Synchroniser l'heure", "apply": "Appliquer", "language": "Langue", "basic_settings": "Paramètres de base", "firmware": "Version du firmware", "update_fw": "Mettre à jour le firmware", "factory_reset": "Réinitialisation d'usine"}, "es": {"menu_settings": "Ajustes del teclado", "menu_lighting": "Iluminación", "menu_display": "Ajustes de pantalla", "menu_remap": "Reasignación de teclas", "menu_advanced": "Teclas avanzadas", "menu_macros": "Macros", "menu_profiles": "Perfiles", "menu_other": "Otros ajustes", "profile": "Perfil integrado", "connect": "Conectar teclado", "key_backlight": "Retroiluminación", "side_light": "Luz lateral", "side_sync": "Sincronizar luz lateral", "random_color": "Cambio de color aleatorio", "brightness": "Brillo", "speed": "Velocidad", "color_settings": "Ajustes de color", "presets": "Preajustes", "custom": "Personalizado", "sync_time": "Sincronizar hora", "apply": "Aplicar", "language": "Idioma", "basic_settings": "Ajustes básicos", "firmware": "Versión de firmware", "update_fw": "Actualizar firmware", "factory_reset": "Restablecer de fábrica"}, "zh": {"menu_settings": "键盘设置", "menu_lighting": "灯光", "menu_display": "显示设置", "menu_remap": "按键重映射", "menu_advanced": "高级按键", "menu_macros": "宏", "menu_profiles": "配置文件", "menu_other": "其他设置", "profile": "板载配置文件", "connect": "连接键盘", "key_backlight": "按键背光", "side_light": "侧边灯", "side_sync": "侧边灯同步", "random_color": "随机变色", "brightness": "亮度", "speed": "速度", "color_settings": "颜色设置", "presets": "预设", "custom": "自定义", "sync_time": "同步时间", "apply": "应用", "language": "语言", "basic_settings": "基本设置", "firmware": "键盘固件版本", "update_fw": "更新固件", "factory_reset": "恢复出厂设置"}, "ja": {"menu_settings": "キーボード設定", "menu_lighting": "ライティング", "menu_display": "ディスプレイ設定", "menu_remap": "キーリマップ", "menu_advanced": "高度なキー", "menu_macros": "マクロ", "menu_profiles": "プロファイル", "menu_other": "その他の設定", "profile": "オンボードプロファイル", "connect": "キーボードを接続", "key_backlight": "キーバックライト", "side_light": "サイドライト", "side_sync": "サイドライト同期", "random_color": "ランダムカラーシフト", "brightness": "明るさ", "speed": "速度", "color_settings": "カラー設定", "presets": "プリセット", "custom": "カスタム", "sync_time": "時刻同期", "apply": "適用", "language": "言語", "basic_settings": "基本設定", "firmware": "キーボードファームウェア", "update_fw": "ファームウェア更新", "factory_reset": "工場出荷時リセット"}, "ko": {"menu_settings": "키보드 설정", "menu_lighting": "조명", "menu_display": "디스플레이 설정", "menu_remap": "키 재매핑", "menu_advanced": "고급 키", "menu_macros": "매크로", "menu_profiles": "프로필", "menu_other": "기타 설정", "profile": "온보드 프로필", "connect": "키보드 연결", "key_backlight": "키 백라이트", "side_light": "사이드 라이트", "side_sync": "사이드 라이트 동기화", "random_color": "랜덤 색상 변경", "brightness": "밝기", "speed": "속도", "color_settings": "색상 설정", "presets": "프리셋", "custom": "사용자 지정", "sync_time": "시간 동기화", "apply": "적용", "language": "언어", "basic_settings": "기본 설정", "firmware": "키보드 펌웨어 버전", "update_fw": "펌웨어 업데이트", "factory_reset": "공장 초기화"}, "uk": {"menu_settings": "Налаштування клавіатури", "menu_lighting": "Підсвічування", "menu_display": "Налаштування дисплея", "menu_remap": "Переназначення клавіш", "menu_advanced": "Розширені клавіші", "menu_macros": "Макроси", "menu_profiles": "Профілі", "menu_other": "Інші налаштування", "profile": "Вбудований профіль", "connect": "Підключити клавіатуру", "key_backlight": "Підсвічування клавіш", "side_light": "Бокове підсвічування", "side_sync": "Синхронізація бокового підсвічування", "random_color": "Випадкова зміна кольору", "brightness": "Яскравість", "speed": "Швидкість", "color_settings": "Налаштування кольору", "presets": "Пресети", "custom": "Користувацький", "sync_time": "Синхронізація часу", "apply": "Застосувати", "language": "Мова", "basic_settings": "Основні налаштування", "firmware": "Версія прошивки", "update_fw": "Оновити прошивку", "factory_reset": "Скидання до заводських"}};
+let langCode='en';
+function t(k){if(EXTRA_LANG[langCode]&&EXTRA_LANG[langCode][k])return EXTRA_LANG[langCode][k];if(k==='language')return langCode==='fa'?'زبان':'Language';return ST&&ST.strings[k]?ST.strings[k][lang]:k}
 async function call(action,payload={}){try{const r=await window.goCall(action,JSON.stringify(payload));return r?JSON.parse(r):{}}catch(e){toast(''+e);return{}}}
 function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',4200)}
 let applyDlgTimer=0;
@@ -573,7 +593,7 @@ function applyState(){
    lightCache[z]=dev}}
   if(lightPending[lightZone]){/* keep current controls exactly as set */}
   else if(!loadLightCache(lightZone)&&S.lightZone===lightZone){
-   effectMode=S.effectMode;rgb=[S.r,S.g,S.b];bright=S.brightPct;speed=S.speedPct;randomC=S.randomColor}
+   if(effectMode<99){effectMode=S.effectMode;rgb=[S.r,S.g,S.b];bright=S.brightPct;speed=S.speedPct;randomC=S.randomColor}}
   renderLighting();
  }
  other={macMode:S.macMode,winLock:S.winLock,debounceMode:S.debounceMode,debounceMs:S.debounceMs,sleepIdx:S.sleepIdx,pollingIdx:S.pollingIdx};
@@ -598,7 +618,12 @@ function showPage(id){page=id;document.body.dataset.page=id;document.querySelect
 function segHTML(id,items,active){return `<div class="seg" id="${id}">`+items.map((x,i)=>`<button data-v="${i}" class="${i===active?'active':''}">${x}</button>`).join('')+'</div>'}
 function segWire(id,fn){const el=$(id);if(!el)return;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');fn(+b.dataset.v)})}
 function toggleHTML(id,label,checked){return `<div class="togRow"><b>${label}</b><label class="toggle"><input type="checkbox" id="${id}" ${checked?'checked':''}><i></i></label></div>`}
-function buildMenu(){$('menu').innerHTML=menuDef.map(([id,k])=>`<div class="menuItem" data-id="${id}" onclick="showPage('${id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg><span>${t(k)}</span></div>`).join('')}
+function buildMenu(){$('menu').innerHTML=menuDef.map(([id,k])=>`<div class="menuItem" data-id="${id}" onclick="showPage('${id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg><span>${t(k)}</span></div>`).join('')
+ +`<div class="menuItem" data-id="language" onclick="toggleLangMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span>${t('language')}</span><span style="margin-left:auto;font-size:15px;color:#c9d2d4">${(LANGS.find(x=>x[0]===langCode)||LANGS[0])[1]} ▾</span></div>`
+ +`<div id="langList" style="display:none;margin:2px 12px 8px;background:#11181c;border:1px solid #2c383e;border-radius:6px;overflow:hidden">`
+ +LANGS.map(([c,n])=>`<div onclick="setLanguage('${c}')" style="padding:11px 16px;cursor:pointer;font-size:16px;${c===langCode?'background:#c3ff00;color:#141c1e;font-weight:700':''}">${n}</div>`).join('')+`</div>`}
+function toggleLangMenu(){const e=$('langList');if(e)e.style.display=e.style.display==='none'?'block':'none'}
+function setLanguage(c){langCode=c;lang=c==='fa'?0:1;call('setLang',{lang});buildAll()}
 const ctlIconMap={'Volume Up':'🔊','Volume Down':'🔉','Brightness Up':'☀','Brightness Down':'☼','Previous Song':'⏮','Next Song':'⏭','Pause':'⏸','Play':'▶','Play/Pause':'▶','Mute':'🔇','Music':'♪','Email':'✉','Calculator':'▦','My Computer':'🖥','Browser':'◎','Search':'⌕'};
 const dispMap={'~':'`~','1':'1!','2':'2@','3':'3#','4':'4$','5':'5%','6':'6^','7':'7&','8':'8*','9':'9(','0':'0)','-':'-_','=':'=+','Bksp':'Backspace','[':'[{',']':']}','\\':'\\|',';':';:',"'":'&quot;','Ent':'Enter',',':',<','.':'.>','/':'/?'};
 // Site Fn-layer defaults (Bavi's FnLayer photo) by physical key label+row,
@@ -626,22 +651,23 @@ function macLegend(label,k){
  if(!osMac||!label)return label;
  // Site Mac naming by physical position: Win key (id68) and right Alt
  // (id71) -> Option, left Alt (id69) -> Command, Ctrl -> Control.
- if(k&&k.ID===68)return 'Option';
- if(k&&k.ID===69)return 'Command';
- if(k&&k.ID===71)return 'Option';
+ if(k&&k.ID===68)return 'Opt';
+ if(k&&k.ID===69)return 'Cmd';
+ if(k&&k.ID===71)return 'Opt';
  return label.replace(/Alt\+Tab/g,'Command+Tab').replace(/Win\+E/g,'Option+E')
-  .replace(/^Ctrl$/,'Control').replace(/^Win$/,'Option').replace(/^Alt$/,'Command');
+  .replace(/^Win$/,'Opt').replace(/^Alt$/,'Cmd');
 }
 function keyLegend(k,shiftSeen){
  const base=macLegend(dispMap[k.Label]||k.Label,k);
+ if(k.ID>=78&&k.ID<=94&&layer===0)return k.Label; // numpad legends stay physical like the site
  if(page==='lighting'||layer===0){
   // Default layer: device value when read (remaps show), else legend.
   const km=S&&S.keymaps&&S.keymaps[(osMac?1:0)+'_0'];
-  if(layer===0&&km&&km[k.ID]!==undefined&&km[k.ID]!==k.Usage)return macLegend(valueLegend(km[k.ID]));
+  if(layer===0&&km&&km[k.ID]!==undefined&&km[k.ID]!==k.Usage)return macLegend(valueLegend(km[k.ID]))||base;
   return base;
  }
  const km=S&&S.keymaps&&S.keymaps[(osMac?1:0)+'_'+layer];
- if(km&&km[k.ID]!==undefined)return macLegend(valueLegend(km[k.ID]));
+ if(km&&km[k.ID]!==undefined)return macLegend(valueLegend(km[k.ID]))||base;
  if(layer===1){
   let key=k.Row+':'+k.Label;
   if(k.Label==='Shift'&&shiftSeen)key='4:Shift2';
@@ -696,7 +722,7 @@ function pagesHTML(){return `
  <div class="row zoneRow">${segHTML('zoneSeg',[t('key_backlight'),t('side_light')],0)}</div>
  <div class="lightCols">
   <div class="card"><div class="row"><h3>${t('effect')}</h3><div class="spacer"></div><div id="syncCard"></div></div>
-   <div class="gridFx" id="fxGrid"></div></div>
+   <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><select id="fxBrand" style="background:#1d1f26;color:#fff;border:1px solid #343845;border-radius:10px;padding:9px 14px;font-size:15px;min-width:190px"></select></div><div class="gridFx" id="fxGrid"></div></div>
   <div class="card"><h3>${t('lighting_settings')}</h3>
    <div class="lightSetRow"><div class="row"><span class="setLbl">${t('brightness')}</span><div class="spacer"></div><span class="pct" id="brightP"></span></div>
    <input type="range" id="brightR" min="0" max="100"></div>
@@ -769,10 +795,10 @@ function pagesHTML(){return `
  <div class="card"><b>GravaStar Mercury K98 PRO</b><div class="desc" id="devBatt" style="margin:6px 0 0"></div></div>
  <div class="card"><div class="row"><div><b id="fwTxt">${t('firmware')}: —</b>
   <p class="desc" id="fwDesc" style="margin:6px 0 0"></p></div>
-  <div class="spacer"></div><button class="btn" id="fwBtn" onclick="call('openFirmwarePage')">${t('update_fw')}</button></div></div>
+  <div class="spacer"></div><button class="btn" id="fwBtn" onclick="call('downloadUpdate')">${t('update_fw')}</button></div></div>
  <div class="card"><div class="row"><div><b>${t('factory_reset')}</b>
   <p class="desc" style="margin:6px 0 0">${lang?'Restore all keyboard settings to their factory state. Proceed with caution.':'همه‌ی تنظیمات کیبورد به حالت کارخانه برمی‌گردد؛ با احتیاط انجام بده.'}</p></div>
-  <div class="spacer"></div><button class="btn danger" disabled>${t('factory_reset')}</button></div></div>
+  <div class="spacer"></div><button class="btn danger" onclick="confirmFactoryReset()">${t('factory_reset')}</button></div></div>
 </section>
 <section class="page" id="page-settings">
  <div class="card"><div class="row"><button class="btn" onclick="call('readInfo')">${t('device_info')}</button>
@@ -853,7 +879,25 @@ function markLightingPending(payload){
 // Capture the payload at the moment of the change and debounce per
 // zone: switching tabs inside the debounce window can no longer send
 // the other zone's values or drop this zone's edit.
+let danceTimer=null,danceStep=0,fxBrand='all';
+function stopLightDance(){if(danceTimer&&danceTimer!==1)clearInterval(danceTimer);danceTimer=null}
+function startLightDance(){
+ stopLightDance();
+ const tick=()=>{
+   danceStep++;
+   call('softwareEffect',{zone:lightZone,mode:effectMode,bright,speed});
+ };
+ tick();
+ // Native animations keep running on the keyboard by themselves;
+ // re-sending every tick made it flicker/disconnect. Only the
+ // pulsing effects need repeated writes.
+ if([101,102,117,121,141].includes(effectMode))
+   danceTimer=setInterval(tick,Math.max(900,1400-speed*5));
+ else danceTimer=1;
+}
 function applyLighting(){
+ if(effectMode>=99){saveLightCache();refreshKbGlow();startLightDance();return}
+ stopLightDance();
  normalizeSyncFx();saveLightCache();refreshKbGlow();
  const payload=lightingPayload();markLightingPending(payload);
  clearTimeout(lightTimers[payload.zone]);
@@ -948,15 +992,27 @@ function sideModeForMainJS(mode){ // mirror of Go sideModeForMain
   case 3:return 2;case 10:return 1;default:return 2}
 }
 function randomDisabledJS(mode,zone){ // site: Random forced off here
- return zone===6?mode===2:[3,15,16,19].includes(mode)}
+ return zone===6?false:[3,15,16,19].includes(mode)} // Reza: Random stays enabled in Side Light
+const SW_FX_MAP={99:[3,2,0],100:[10,1,0],101:[2,4,0],102:[4,5,45],103:[11,4,200],
+ 110:[1,3,300],111:[8,5,240],112:[14,1,140],113:[3,2,140],114:[8,5,20],
+ 115:[13,1,280],116:[16,5,180],117:[14,3,0],118:[10,1,200],119:[7,4,210],
+ 120:[6,2,0],121:[1,3,45],122:[10,1,120],123:[5,4,210],124:[14,1,160],
+ 125:[17,2,320],130:[15,5,0],131:[4,5,30],132:[10,1,190],133:[8,5,240],
+ 134:[9,4,200],135:[14,1,0],136:[6,2,0],137:[11,4,190],140:[7,1,200],
+ 141:[4,3,0],142:[2,4,280],143:[7,4,210]};
+function previewState(st,zone){
+ if(st.mode>=99&&SW_FX_MAP[st.mode]){const m=SW_FX_MAP[st.mode];
+  return{mode:zone===6?m[1]:m[0],rgb:hsv(m[2],1,1),bright:st.bright,speed:st.speed,random:zone===1}}
+ return st}
 function zoneLightState(zone){
- if(zone===lightZone)return{mode:effectMode,rgb:[...rgb],bright,speed,random:randomC};
+ if(zone===lightZone)return previewState({mode:effectMode,rgb:[...rgb],bright,speed,random:randomC},zone);
  const c=lightCache[zone];
- if(c)return{mode:c.mode,rgb:[...c.rgb],bright:c.bright,speed:c.speed,random:!!c.random};
- return zone===6?{mode:2,rgb:[255,255,255],bright:75,speed:25,random:false}
+ if(c)return previewState({mode:c.mode,rgb:[...c.rgb],bright:c.bright,speed:c.speed,random:!!c.random},zone);
+ return zone===6?{mode:2,rgb:[255,255,255],bright:75,speed:25,random:true}
    :{mode:effectMode,rgb:[...rgb],bright,speed,random:randomC};
 }
 function sideLightState(){
+ if(effectMode>=99)return zoneLightState(6);
  const main=zoneLightState(1);
  if(syncSide){const side=zoneLightState(6);
   // Sync mirrors effect/colour/brightness/speed, but Random Color
@@ -996,7 +1052,7 @@ function fxGlow(st,x,y,id,t){
   case 8:{const tw=.5+.5*Math.sin(tt*2.6+h1*40);k=tw>.86?1.1:.14+.25*tw; // Starry Night
     col=[Math.min(255,base[0]+70),Math.min(255,base[1]+70),Math.min(255,base[2]+80)];break}
   case 9:{const ph=((y/150-tt*.32+h1)%1+1)%1;k=h2<.55?.12+.9*Math.exp(-ph*6):.12; // Snow Trail
-    col=[235,242,255];break}
+    break}
   case 10:col=hsv(((x*2.2-tt*80)%360+360)%360,.9,1); // Endless Flow
     k=.8+.25*Math.sin(x*.1-tt*3);break;
   case 11:col=hsv(((hue+x*1.1-tt*45)%360+360)%360,.85,1); // Drifting Waves
@@ -1093,7 +1149,39 @@ function renderLighting(){
    const sideNames=lang?['Off','Always On (Static)','Breathing','Dream Rainbow','Endless Flow','Marquee']
      :['خاموش','همیشه روشن (ثابت)','تنفسی','رنگین‌کمان رؤیایی','جریان بی‌پایان','مارکی'];
    const sideIcons=['power','bell','target','rainbow','flow','marquee'];
-   tiles=[0,3,4,2,1,5].map((mode,i)=>({mode,name:sideNames[i],icon:sideIcons[i]})); // site side ids in tile order
+   tiles=[0,3,4,2,1,5].map((mode,i)=>({mode,name:sideNames[i],icon:sideIcons[i]}));tiles.push({mode:99,name:lang?'Light Dance':'رقص نور',icon:'stars'},
+     {mode:100,name:lang?'Rainbow Wave':'موج رنگین‌کمانی',icon:'rainbow'},
+     {mode:101,name:lang?'Heartbeat':'ضربان قلب',icon:'target'},
+     {mode:102,name:lang?'Strobe':'چشمک‌زن',icon:'bolt'},
+     {mode:103,name:lang?'Colour Fade':'محو رنگی',icon:'drift'});
+   tiles.push({mode:110,name:lang?'Dragon Neon':'دراگون نئون',icon:'bolt'},
+     {mode:111,name:lang?'Dragon Twinkle':'دراگون چشمک ستاره‌ای',icon:'stars'},
+     {mode:112,name:lang?'Dragon Radar':'دراگون رادار',icon:'target'},
+     {mode:113,name:lang?'Dragon Aurora':'دراگون شفق قطبی',icon:'drift'},
+     {mode:114,name:lang?'Dragon Fireworks':'دراگون آتش‌بازی',icon:'snow'},
+     {mode:115,name:lang?'Dragon Musical Rhythm':'دراگون ریتم موزیک',icon:'sine'},
+     {mode:116,name:lang?'Dragon Striation':'دراگون خط‌خطی',icon:'scan'},
+     {mode:117,name:lang?'Dragon Cross':'دراگون صلیبی',icon:'wheel'});
+   tiles.push({mode:118,name:lang?'Dragon Wave':'دراگون موج',icon:'flow'},
+     {mode:119,name:lang?'Dragon Ripple':'دراگون موج آب',icon:'ripple'},
+     {mode:120,name:lang?'Dragon Spectrum':'دراگون طیف رنگی',icon:'rainbow'},
+     {mode:121,name:lang?'Dragon Blink':'دراگون چشمک',icon:'bolt'},
+     {mode:122,name:lang?'Dragon Snake':'دراگون مار',icon:'sine'},
+     {mode:123,name:lang?'Dragon Raindrops':'دراگون قطره باران',icon:'rain'},
+     {mode:124,name:lang?'Dragon Sweep':'دراگون جاروب',icon:'scan'},
+     {mode:125,name:lang?'Dragon Flowers':'دراگون گل‌ها',icon:'blossom'});
+   tiles.push({mode:140,name:lang?'Dragon Auto Ripple':'دراگون موج خودکار',icon:'ripple'},
+     {mode:141,name:lang?'Dragon Reactive':'دراگون واکنشی',icon:'bolt'},
+     {mode:142,name:lang?'Dragon Breath':'دراگون تنفس',icon:'target'},
+     {mode:143,name:lang?'Dragon Water Ripple':'دراگون موج آب',icon:'target'});
+   tiles.push({mode:130,name:lang?'Epo Pinwheel':'اپو فرفره',icon:'windmill'},
+     {mode:131,name:lang?'Epo Burst':'اپو انفجار نور',icon:'bolt'},
+     {mode:132,name:lang?'Epo River':'اپو رودخانه',icon:'flow'},
+     {mode:133,name:lang?'Epo Starry Sky':'اپو آسمان پرستاره',icon:'stars'},
+     {mode:134,name:lang?'Epo Snowball':'اپو گلوله برفی',icon:'snow'},
+     {mode:135,name:lang?'Epo Chasing':'اپو تعقیب نور',icon:'scan'},
+     {mode:136,name:lang?'Epo Cycling':'اپو چرخه رنگ',icon:'wheel'},
+     {mode:137,name:lang?'Epo Tide':'اپو جزر و مد',icon:'drift'});
  }else{
    const names=lang?ST.effectNamesEN:ST.effectNamesFA;
    // Tile order = site photo order: Off, Custom, Always On, Breathing,
@@ -1102,15 +1190,50 @@ function renderLighting(){
    // Shadow Follow, Sine Wave, Left-Right Scan, Spinning Windmill,
    // Rainbow Waterfall, Blossom, Spinning Storm.
    const icons=['power','sliders','bell','target','rainbow','bolt','rain','wheel','ripple','stars','snow','flow','drift','shadow','sine','scan','windmill','waterfall','blossom','storm'];
-   tiles=ST.effectOrder.map((mode,i)=>({mode,name:names[i],icon:icons[i]}));
+   tiles=ST.effectOrder.map((mode,i)=>({mode,name:names[i],icon:icons[i]}));tiles.push({mode:99,name:lang?'Light Dance':'رقص نور',icon:'stars'});
+   tiles.push({mode:110,name:lang?'Dragon Neon':'دراگون نئون',icon:'bolt'},
+     {mode:111,name:lang?'Dragon Twinkle':'دراگون چشمک ستاره‌ای',icon:'stars'},
+     {mode:112,name:lang?'Dragon Radar':'دراگون رادار',icon:'target'},
+     {mode:113,name:lang?'Dragon Aurora':'دراگون شفق قطبی',icon:'drift'},
+     {mode:114,name:lang?'Dragon Fireworks':'دراگون آتش‌بازی',icon:'snow'},
+     {mode:115,name:lang?'Dragon Musical Rhythm':'دراگون ریتم موزیک',icon:'sine'},
+     {mode:116,name:lang?'Dragon Striation':'دراگون خط‌خطی',icon:'scan'},
+     {mode:117,name:lang?'Dragon Cross':'دراگون صلیبی',icon:'wheel'});
+   tiles.push({mode:118,name:lang?'Dragon Wave':'دراگون موج',icon:'flow'},
+     {mode:119,name:lang?'Dragon Ripple':'دراگون موج آب',icon:'ripple'},
+     {mode:120,name:lang?'Dragon Spectrum':'دراگون طیف رنگی',icon:'rainbow'},
+     {mode:121,name:lang?'Dragon Blink':'دراگون چشمک',icon:'bolt'},
+     {mode:122,name:lang?'Dragon Snake':'دراگون مار',icon:'sine'},
+     {mode:123,name:lang?'Dragon Raindrops':'دراگون قطره باران',icon:'rain'},
+     {mode:124,name:lang?'Dragon Sweep':'دراگون جاروب',icon:'scan'},
+     {mode:125,name:lang?'Dragon Flowers':'دراگون گل‌ها',icon:'blossom'});
+   tiles.push({mode:140,name:lang?'Dragon Auto Ripple':'دراگون موج خودکار',icon:'ripple'},
+     {mode:141,name:lang?'Dragon Reactive':'دراگون واکنشی',icon:'bolt'},
+     {mode:142,name:lang?'Dragon Breath':'دراگون تنفس',icon:'target'},
+     {mode:143,name:lang?'Dragon Water Ripple':'دراگون موج آب',icon:'target'});
+   tiles.push({mode:130,name:lang?'Epo Pinwheel':'اپو فرفره',icon:'windmill'},
+     {mode:131,name:lang?'Epo Burst':'اپو انفجار نور',icon:'bolt'},
+     {mode:132,name:lang?'Epo River':'اپو رودخانه',icon:'flow'},
+     {mode:133,name:lang?'Epo Starry Sky':'اپو آسمان پرستاره',icon:'stars'},
+     {mode:134,name:lang?'Epo Snowball':'اپو گلوله برفی',icon:'snow'},
+     {mode:135,name:lang?'Epo Chasing':'اپو تعقیب نور',icon:'scan'},
+     {mode:136,name:lang?'Epo Cycling':'اپو چرخه رنگ',icon:'wheel'},
+     {mode:137,name:lang?'Epo Tide':'اپو جزر و مد',icon:'drift'});
  }
+ const brands=lang?[['all','All Effects'],['grava','GravaStar'],['dance','Light Dance'],['dragon','Dragon'],['epo','Epo']]
+   :[['all','همه افکت‌ها'],['grava','GravaStar'],['dance','رقص نور'],['dragon','دراگون'],['epo','اپو']];
+ const sel=$('fxBrand');
+ if(sel){sel.innerHTML=brands.map(b=>`<option value="${b[0]}" ${fxBrand===b[0]?'selected':''}>${b[1]}</option>`).join('');
+  sel.onchange=()=>{fxBrand=sel.value;renderLighting()}}
+ const inBrand=m=>fxBrand==='all'||(fxBrand==='grava'&&m<99)||(fxBrand==='dance'&&m>=99&&m<110)||(fxBrand==='dragon'&&((m>=110&&m<130)||m>=140))||(fxBrand==='epo'&&m>=130&&m<140);
+ tiles=tiles.filter(x=>inBrand(x.mode));
  $('fxGrid').innerHTML=tiles.map(x=>{
-   const disabled=lightZone!==6&&syncSide&&!syncFxAllowed(x.mode);
+   const disabled=lightZone!==6&&syncSide&&x.mode<99&&!syncFxAllowed(x.mode);
    return `<button class="fx ${x.mode===effectMode?'active':''}" data-mode="${x.mode}" ${disabled?'disabled aria-disabled="true"':''}><span>${x.name}</span>${fxIconHTML(x.icon)}</button>`}).join('');
  document.querySelectorAll('.fx').forEach(b=>b.onclick=()=>{
    const mode=+b.dataset.mode;
-   if(b.disabled||(syncSide&&lightZone===1&&!syncFxAllowed(mode)))return;
-   effectMode=mode;renderLighting();applyLighting()});
+   if(b.disabled||(syncSide&&lightZone===1&&mode<99&&!syncFxAllowed(mode)))return;
+   effectMode=mode;if(mode>=99)speed=50;renderLighting();applyLighting()});
  // Side Light Sync toggle lives only on the Key Backlight tab,
  // like the site; the Side Light tab has no sync button.
  $('syncCard').innerHTML=lightZone===6?'':toggleHTML('syncT',t('side_sync'),syncSide);
@@ -1150,7 +1273,7 @@ function wireLighting(){
   if(!loadLightCache(lightZone)){
    // No read yet for this zone: use zone-valid defaults instead of
    // carrying the other tab's effect/sliders across.
-   if(lightZone===6){effectMode=2;rgb=[255,255,255];bright=50;speed=25;randomC=false}
+   if(lightZone===6){effectMode=2;rgb=[255,255,255];bright=50;speed=25;randomC=true}
    else{effectMode=11;rgb=[150,174,227];bright=60;speed=25;randomC=false}
    saveLightCache();
   }
@@ -1221,12 +1344,12 @@ function basicLayoutItems(){
  const byName={};(ST.palettes.Basic||[]).forEach(x=>{if(!(x.Name in byName))byName[x.Name]=x});
  const U=(label,name,value)=>({label,Name:name||label,Value:value!==undefined?value:(byName[name||label]?byName[name||label].Value:0)});
  const rows=[
-  [[U('Esc'),1,1],[U('F1'),1,3],[U('F2'),1],[U('F3'),1],[U('F4'),1],[U('F5'),1,7],[U('F6'),1],[U('F7'),1],[U('F8'),1],[U('F9'),1,11],[U('F10'),1],[U('F11'),1],[U('F12'),1],[U('PRTSC'),1,17],[U('LOCK'),1],[U('PAUSE'),1]],
-  [[U('`~','~'),1,1],[U('1!','1'),1],[U('2@','2'),1],[U('3#','3'),1],[U('4$','4'),1],[U('5%','5'),1],[U('6^','6'),1],[U('7&','7'),1],[U('8*','8'),1],[U('9(','9'),1],[U('0)','0'),1],[U('-_','-'),1],[U('=+','='),1],[U('Backspace','Bksp'),2],[U('INS'),1,17],[U('HOME'),1],[U('PGUP'),1],[U('Num','Num',0x53),1,21],[U('/','/',0x54),1],[U('*','*',0x55),1],[U('-','-',0x56),1]],
-  [[U('Tab'),2,1],[U('Q'),1],[U('W'),1],[U('E'),1],[U('R'),1],[U('T'),1],[U('Y'),1],[U('U'),1],[U('I'),1],[U('O'),1],[U('P'),1],[U('[{','['),1],[U(']}',']'),1],[U('\\|','\\'),1],[U('DEL'),1,17],[U('END'),1],[U('PGDN'),1],[U('7','7',0x5f),1,21],[U('8','8',0x60),1],[U('9','9',0x61),1],[U('+','+',0x57),1,0,2]],
-  [[U('Caps'),2,1],[U('A'),1],[U('S'),1],[U('D'),1],[U('F'),1],[U('G'),1],[U('H'),1],[U('J'),1],[U('K'),1],[U('L'),1],[U(';:',';'),1],[U('\'"',"'"),1],[U('Enter','Enter',0x28),3],[U('4','4',0x5c),1,21],[U('5','5',0x5d),1],[U('6','6',0x5e),1]],
-  [[U('Shift','Shift',0x20000),2,1],[U('Z'),1],[U('X'),1],[U('C'),1],[U('V'),1],[U('B'),1],[U('N'),1],[U('M'),1],[U(',<',','),1],[U('.>','.'),1],[U('/?','/'),1],[U('Shift','Shift',0x200000),3],[U('↑'),1,17],[U('1','1',0x59),1,21],[U('2','2',0x5a),1],[U('3','3',0x5b),1],[U('Enter','Ent',0x58),1,0,2]],
-  [[U('Ctrl','Ctrl',0x10000),2,1],[U('Win','Win',0x80000),1],[U('Alt','Alt',0x40000),1],[U('Space'),6],[U('Alt','Alt',0x400000),1],[U('Win','Win',0x800000),1],[U('MENU','MENU',0x65),1],[U('Ctrl','Ctrl',0x100000),1],[U('←'),1,17],[U('↓'),1],[U('→'),1],[U('0','0',0x62),2,21],[U('.','.',0x63),1]],
+  [[U('Esc'),1,1],[U('F1'),1,3],[U('F2'),1],[U('F3'),1],[U('F4'),1],[U('F5'),1,8],[U('F6'),1],[U('F7'),1],[U('F8'),1],[U('F9'),1,13],[U('F10'),1],[U('F11'),1],[U('F12'),1],[U('PRTSC'),1,18],[U('LOCK'),1],[U('PAUSE'),1]],
+  [[U('`~','~'),1,1],[U('1!','1'),1],[U('2@','2'),1],[U('3#','3'),1],[U('4$','4'),1],[U('5%','5'),1],[U('6^','6'),1],[U('7&','7'),1],[U('8*','8'),1],[U('9(','9'),1],[U('0)','0'),1],[U('-_','-'),1],[U('=+','='),1],[U('Backspace','Bksp'),2],[U('INS'),1,18],[U('HOME'),1],[U('PGUP'),1],[U('Num','Num',0x53),1,22],[U('/','/',0x54),1],[U('*','*',0x55),1],[U('-','-',0x56),1]],
+  [[U('Tab'),2,1],[U('Q'),1],[U('W'),1],[U('E'),1],[U('R'),1],[U('T'),1],[U('Y'),1],[U('U'),1],[U('I'),1],[U('O'),1],[U('P'),1],[U('[{','['),1],[U(']}',']'),1],[U('\\|','\\'),1],[U('DEL'),1,18],[U('END'),1],[U('PGDN'),1],[U('7','7',0x5f),1,22],[U('8','8',0x60),1],[U('9','9',0x61),1],[U('+','+',0x57),1,0,2]],
+  [[U('Caps'),2,1],[U('A'),1],[U('S'),1],[U('D'),1],[U('F'),1],[U('G'),1],[U('H'),1],[U('J'),1],[U('K'),1],[U('L'),1],[U(';:',';'),1],[U('\'"',"'"),1],[U('Enter','Enter',0x28),2],[U('4','4',0x5c),1,22],[U('5','5',0x5d),1],[U('6','6',0x5e),1]],
+  [[U('Shift','Shift',0x20000),2,1],[U('Z'),1],[U('X'),1],[U('C'),1],[U('V'),1],[U('B'),1],[U('N'),1],[U('M'),1],[U(',<',','),1],[U('.>','.'),1],[U('/?','/'),1],[U('Shift','Shift',0x200000),3],[U('↑'),1,19],[U('1','1',0x59),1,22],[U('2','2',0x5a),1],[U('3','3',0x5b),1],[U('Enter','Ent',0x58),1,0,2]],
+  [[U('Ctrl','Ctrl',0x10000),2,1],[U('Win','Win',0x80000),1],[U('Alt','Alt',0x40000),1],[U('Space'),6],[U('Alt','Alt',0x400000),1],[U('Win','Win',0x800000),1],[U('MENU','MENU',0x65),1],[U('Ctrl','Ctrl',0x100000),1],[U('←'),1,18],[U('↓'),1],[U('→'),1],[U('0','0',0x62),2,22],[U('.','.',0x63),1]],
  ];
  const out=[];
  rows.forEach((row,r)=>{let col=1;row.forEach(it=>{
@@ -1284,7 +1407,7 @@ function renderPalette(){
  if(palCat==='Basic'&&!q){
   pal.className='palette basicGrid';
   pal.innerHTML=basicLayoutItems().map((x,i)=>
-   `<div class="pkey" data-i="${i}" title="${esc(x.Name)}" style="grid-column:${x.col} / span ${x.span};grid-row:${x.row} / span ${x.rowSpan}">${esc(x.label)}</div>`).join('');
+   `<div class="pkey" data-i="${i}" title="${esc(x.Name)}" style="grid-column:${x.col} / span ${x.span};grid-row:${x.row} / span ${x.rowSpan}${/^F\d+$/.test(x.label)?';transform:translateX(-55%)':''}">${esc(x.label)}</div>`).join('');
   const items=basicLayoutItems();
   pal.querySelectorAll('.pkey').forEach(el=>el.onclick=()=>{
    pal.querySelectorAll('.pkey').forEach(y=>y.classList.remove('sel'));el.classList.add('sel');
@@ -1870,25 +1993,59 @@ window.addEventListener('blur',()=>{
 function toggleSidebar(){sideCollapsed=!sideCollapsed;document.body.classList.toggle('sideCollapsed',sideCollapsed);
  document.querySelector('[data-i]').textContent=sideCollapsed?'KB':t('menu_settings');
  call('setSidebar',{collapsed:sideCollapsed})}
+let dismissedUpdateVer='';
+function dismissUpdateBar(){dismissedUpdateVer=(S&&S.latestFirmware)||'';renderFwUpdate()}
+function confirmFactoryReset(){
+ $('factoryTitle').textContent=t('factory_reset');
+ $('factoryBody').textContent=lang?'A factory reset returns all keyboard settings to their factory state. Proceed with caution!'
+  :'ریست کارخانه‌ای همه‌ی تنظیمات کیبورد را به حالت کارخانه برمی‌گرداند؛ با احتیاط انجام بده!';
+ $('factoryCancel').textContent=lang?'Cancel':'لغو';
+ $('factoryOk').textContent=t('factory_reset');
+ $('factoryDlg').classList.add('open')}
+function closeFactoryDlg(){$('factoryDlg').classList.remove('open')}
+function doFactoryReset(){closeFactoryDlg();call('factoryReset');
+ toast(lang?'Factory reset sent…':'فرمان ریست کارخانه‌ای ارسال شد…')}
 function renderFwUpdate(){
- const d=$('fwDesc'),b=$('fwBtn');if(!d||!b)return;
+ const d=$('fwDesc'),b=$('fwBtn'),bar=$('updateBar');
  const cur=S&&S.firmware?('V'+S.firmware):'—';
+ const busy=!!(S&&S.updateBusy);
+ if(bar){
+  const show=!!(S&&S.updateAvailable&&S.latestFirmware!==dismissedUpdateVer);
+  bar.classList.toggle('open',show);
+  if(show){
+   $('updateBarTxt').textContent=lang?('New firmware V'+S.latestFirmware+' is available (current '+cur+').')
+    :('فریمور جدید V'+S.latestFirmware+' آمده (فعلی '+cur+').');
+   const bb=$('updateBarBtn');bb.disabled=busy;
+   bb.textContent=busy?(lang?'Downloading…':'در حال دانلود…'):(lang?'Update now':'همین حالا آپدیت کن');
+  }
+ }
+ if(!d||!b)return;
+ b.disabled=busy;
+ if(busy){d.textContent=lang?'Downloading the official update file…':'در حال دانلود فایل آپدیت رسمی…';return}
+ if(S&&S.updateStatus&&S.updateStatus.startsWith('error')){
+  d.textContent=(lang?'Update failed: ':'آپدیت ناموفق بود: ')+S.updateStatus.slice(7);return}
+ if(S&&S.updateStatus==='needs USB cable'){
+  d.textContent=lang?'Update file downloaded. Plug in the USB cable (the official updater cannot use the 2.4G dongle), then press Update again.'
+   :'فایل آپدیت دانلود شد. کابل USB را وصل کن (آپدیتر رسمی با دانگل کار نمی‌کند)، بعد دوباره دکمه‌ی آپدیت را بزن.';return}
+ if(S&&S.updateStatus==='official updater launched'){
+  d.textContent=lang?'Official updater launched; follow its steps. Bluetooth/screen updaters are in the firmware-update folder.'
+   :'آپدیتر رسمی باز شد؛ مراحلش را دنبال کن. آپدیتر بلوتوث و نمایشگر هم در پوشه‌ی firmware-update هستند.';return}
  if(S&&S.latestFirmware){
   if(S.updateAvailable){
-   d.textContent=lang?('New firmware V'+S.latestFirmware+' is available (current '+cur+'). Update opens the official GravaStar page.')
-                     :('فریمور جدید V'+S.latestFirmware+' موجود است (فعلی '+cur+'). دکمه‌ی به‌روزرسانی صفحه‌ی رسمی گراوستار را باز می‌کند.');
+   d.textContent=lang?('New firmware V'+S.latestFirmware+' is available (current '+cur+'). Update downloads the official file and launches the official updater.')
+    :('فریمور جدید V'+S.latestFirmware+' موجود است (فعلی '+cur+'). دکمه‌ی آپدیت فایل رسمی را دانلود و آپدیتر رسمی را اجرا می‌کند.');
    b.classList.add('primary');
   }else{
    d.textContent=lang?('Latest version V'+S.latestFirmware+' — already up to date, no update needed.')
-                     :('آخرین نسخه V'+S.latestFirmware+' است؛ به‌روز هستی و نیازی به به‌روزرسانی نیست.');
+    :('آخرین نسخه V'+S.latestFirmware+' است؛ به‌روز هستی و نیازی به به‌روزرسانی نیست.');
    b.classList.remove('primary');
   }
  }else if(S&&S.updateChecked){
-  d.textContent=lang?'Checked online; the latest version could not be read from the official page. Update opens it.'
-                    :'آنلاین بررسی شد؛ آخرین نسخه از صفحه‌ی رسمی خوانده نشد. دکمه‌ی به‌روزرسانی همان صفحه را باز می‌کند.';
+  d.textContent=lang?'Checked online; the latest version could not be read from the official server.'
+   :'آنلاین بررسی شد؛ آخرین نسخه از سرور رسمی خوانده نشد.';
  }else{
-  d.textContent=lang?'When internet is available, the app checks the official page for new firmware automatically.'
-                    :'وقتی اینترنت باشد، برنامه خودکار صفحه‌ی رسمی را برای فریمور جدید بررسی می‌کند.';
+  d.textContent=lang?'When internet is available, the app checks the official server for new firmware automatically and announces it in the bar above.'
+   :'وقتی اینترنت باشد، برنامه خودکار سرور رسمی را برای فریمور جدید بررسی می‌کند و در نوار بالای صفحه اعلان می‌دهد.';
  }
 }
 function toggleConnect(){call(S&&S.connected?'disconnect':'connect')}
@@ -1906,10 +2063,10 @@ function updConnPill(){const w=$('wiredTxt');if(!w)return;const on=!!(S&&S.conne
   dg.title=lang?'2.4G dongle':'دانگل 2.4G'}
  w.textContent=on?'':t('connect');w.title=on?(lang?'Click the active USB/2.4G button to disconnect':'برای قطع اتصال روی دکمه‌ی فعال USB/2.4G بزن'):t('connect');
  w.style.cursor=on?'default':'pointer';w.onclick=on?null:()=>call('connect')}
-function toggleLang(){lang=1-lang;call('setLang',{lang});buildAll()}
+function toggleLang(){toggleLangMenu()}
 function buildAll(){
- document.documentElement.lang=lang?'en':'fa';
- $('langBtn').textContent=lang?'فارسی':'English';$('feedbackTxt').textContent=lang?'Feedback':'بازخورد';
+ document.documentElement.lang=langCode;
+ $('langBtn').textContent=(LANGS.find(x=>x[0]===langCode)||LANGS[0])[1];$('feedbackTxt').textContent=langCode==='fa'?'بازخورد':'Feedback';
  document.querySelector('[data-i]').textContent=sideCollapsed?'KB':t('menu_settings');
  updConnPill();
  $('resetLayerBtn').textContent=t('reset_layer');$('resetAllBtn').textContent=t('reset_all');
