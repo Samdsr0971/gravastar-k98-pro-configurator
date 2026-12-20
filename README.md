@@ -1,3 +1,8 @@
+## v1.3.1 — اندازه‌های سایت اصلی / Original-site measurements
+
+- **فارسی:** اندازه و رنگ‌های بررسی زنده‌ی سایت اصلی روی همه‌ی صفحه‌ها اعمال شد: سایدبار ۲۲۰، نوار بالا ۵۲، پنل‌ها و کارت‌های تیره با حاشیه‌ی کم‌رنگ و گوشه‌های تقریباً مربعی، تاگل ۵۰×۲۶، اسلایدر ۴px، تب‌های نورپردازی ۱۰۰×۲۸، کاشی افکت ۳۴px، باکس رنگ ۳۱۵×۱۳۵ و نوار رنگ ۳۱۵×۱۲، پیش‌نمایش نمایشگر ۸۰۰px با دکمه‌های ۱۸۰×۳۶، تب‌های ریمپ ۸۰×۳۰ و جستجوی ۲۶۰×۳۴ و کلیدهای ۵۰px، کارت‌های Advanced و ردیف ماکرو ۷۲px، کشوی ماکرو ۱۱۵۰px، کارت پروفایل ۱۸۰px و تنظیمات دیگر در دو ستون. دسته‌های اضافه‌ی Redragon/Epo/Light Dance و نوار سایه حفظ شدند؛ پس برنامه کپی بایت‌به‌بایت سایت نیست و رفتار سخت‌افزاری باید روی کیبورد رضا تست شود.
+- **English:** Live original-site measurements/colours applied across all pages (220px sidebar, 52px top bar, dark panels/cards, near-square corners, 50x26 toggles, 4px sliders, 100x28 lighting tabs, 34px effect tiles, 315x135 colour box, 315x12 hue bar, 800px display preview, 180x36 buttons, 80x30 remap tabs, 260x34 search, 50px keys, 72px advanced/macro rows, 1150px macro drawer, 180px profile cards, two-column Other Settings). Extra Redragon/Epo/Light Dance categories and the shade bar are retained, so this is not a byte-for-byte site copy; hardware behaviour still needs Reza's keyboard test.
+
 # v1.2.3 — اصلاح دکمه Side Light Sync / Side Light Sync toggle fix
 
 دکمه‌ی Side Light Sync با افکت‌های Dragon/Epo/Light Dance روشن نمی‌ماند: وضعیت Sync در بک‌اند ثبت نمی‌شد و رویداد وضعیت بعدی آن را خاموش برمی‌گرداند. حالا هم رابط کاربری وضعیت در انتظار را نگه می‌دارد و هم بک‌اند Sync را ثبت می‌کند و با روشن بودن آن نور کناری هم نوشته می‌شود. آماده‌ی تست رضاست.
