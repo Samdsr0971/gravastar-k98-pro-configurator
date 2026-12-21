@@ -1,3 +1,9 @@
+## v1.3.9 — یک رنگ شدن زمینه‌ی بین دو کیبورد، طراحی خالص بدون عکس / One flat background between the two keyboards, pure design, no photo
+
+رضا گفت زمینه‌ی بین دو کیبورد هم‌رنگ نیست و عکس نباشد، طراحی خالص باشد. علت این بود که کیبورد بالا روی نور سبز گرادیانی بود، پنل پایینی شیشه‌ای نیمه‌شفاف روی همان نور قرار می‌گرفت و خود کیبورد بالا هم عکس baseplate بود. حالا کل صفحه‌ی Key Remapping یک رنگ تخت `#101314` است، عکس کیبورد بالا حذف و قابش با CSS خالص کشیده شده و پنل پایینی و باکس‌های داخلی Combos هم همان رنگ تخت را دارند. فقط صفحه‌ی Key Remapping تغییر کرده و بقیه‌ی بخش‌ها دست نخورده‌اند؛ تست روی کیبورد رضا لازم است.
+
+Reza said the background between the two keyboards was not one colour, and asked for no photo, pure design. The top keyboard sat on a green radial glow, the bottom panel was translucent glass over that glow, and the top keyboard itself was a photo baseplate. The whole Key Remapping page is now one flat `#101314`, the photo is gone and the top keyboard case is drawn in pure CSS, and the bottom panel and its inner Combos boxes use the same flat colour. Only the Key Remapping page changed; every other section is untouched. Reza's keyboard test is still needed.
+
 ## v1.3.8 — چسبیدن پنل پایینی Key Remapping به کف پنجره / Bottom Key Remapping panel stuck to the window floor
 
 عکس رضا از v1.3.7 فاصله‌ی خالی بزرگی زیر پنل پایینی نشان می‌داد؛ پنل Combos از فضای رزروشده زیر کیبورد کوتاه‌تر بود و هیچ بخشی فضای باقی‌مانده را پر نمی‌کرد. حالا ناحیه‌ی صفحه همه‌ی ارتفاع باقی‌مانده را می‌گیرد و پنل پایینی با آن کشیده می‌شود تا لبه‌ی پایینش دقیقاً به کف پنجره بچسبد و فاصله‌ای زیرش نماند. فقط صفحه‌ی Key Remapping تغییر کرده و بقیه‌ی بخش‌ها دست نخورده‌اند؛ تست روی کیبورد رضا لازم است.
