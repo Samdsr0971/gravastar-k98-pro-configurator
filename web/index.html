@@ -848,6 +848,16 @@ body[data-page="remap"] #palSeg button{padding:0 34px;font-size:18px}
 #selectKeyBox{width:min(1240px,96%);max-height:92%}
 #noticeBox{width:min(560px,92%)}
 #macroDlg{width:min(1150px,96%)}
+
+/* Key Remapping top keyboard: translucent-case photo keyboard.
+   Reza sent the photo keyboard (case visible around the keys)
+   and asked for that keyboard in Key Remapping only, replacing
+   the pure drawn case. Show the existing baseplate photo again
+   on this page and drop the drawn case border / knob marks.
+   Scoped to remap only; other menus unchanged. */
+body[data-page="remap"] #kbBase{display:block}
+body[data-page="remap"] #kbStage{background:transparent;border:0;border-radius:0;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+body[data-page="remap"] #kbStage:after,body[data-page="remap"] #kbStage:before{content:none}
 </style></head><body>
 <aside id="sidebar">
  <div class="brand"><img id="brandLogo" alt=""><span>GravaStar</span></div>
