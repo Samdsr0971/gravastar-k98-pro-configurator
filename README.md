@@ -1,3 +1,9 @@
+## v1.3.10 — اسکرول ثابت داخل لیست افکت‌های Lighting / Fixed scrollbar inside the Lighting effect list
+
+رضا گفت وقتی کشوی برند روی GravaStar است کادر عادی است، ولی روی Dragon لیست کش می‌آید و زیر کیبورد بالا می‌رود و خواست اسکرول داشته باشد و ثابت سر جایش بماند. علت این بود که لیست افکت‌ها سقف ارتفاع نداشت. حالا لیست ارتفاع ثابت دارد (هفت ردیف، اندازه‌ی خود GravaStar) و Dragon و Epo داخل همان کادر اسکرول می‌شوند؛ کارت و صفحه دیگر کش نمی‌آیند. فقط صفحه‌ی Lighting تغییر کرده؛ تست روی کیبورد رضا لازم است.
+
+Reza said the effect box is normal on GravaStar but stretches under the top keyboard on Dragon, and asked for a scrollbar so it stays fixed in place. The effect list had no height limit. It now has a fixed height (seven rows, exactly the GravaStar size) and Dragon/Epo scroll inside that box; the card and page no longer stretch. Only the Lighting page changed; Reza's keyboard test is still needed.
+
 ## v1.3.9 — یک رنگ شدن زمینه‌ی بین دو کیبورد، طراحی خالص بدون عکس / One flat background between the two keyboards, pure design, no photo
 
 رضا گفت زمینه‌ی بین دو کیبورد هم‌رنگ نیست و عکس نباشد، طراحی خالص باشد. علت این بود که کیبورد بالا روی نور سبز گرادیانی بود، پنل پایینی شیشه‌ای نیمه‌شفاف روی همان نور قرار می‌گرفت و خود کیبورد بالا هم عکس baseplate بود. حالا کل صفحه‌ی Key Remapping یک رنگ تخت `#101314` است، عکس کیبورد بالا حذف و قابش با CSS خالص کشیده شده و پنل پایینی و باکس‌های داخلی Combos هم همان رنگ تخت را دارند. فقط صفحه‌ی Key Remapping تغییر کرده و بقیه‌ی بخش‌ها دست نخورده‌اند؛ تست روی کیبورد رضا لازم است.

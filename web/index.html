@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>GravaStar Mercury K98 Pro v1.3.9</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>GravaStar Mercury K98 Pro v1.3.10</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Source Han Sans CN",Poppins,Vazirmatn,"Segoe UI",Tahoma,sans-serif}
 body{background:#101314;color:#eef3f3;display:flex;height:100vh;overflow:hidden;font-size:14px;direction:ltr;text-align:left;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -645,6 +645,16 @@ body[data-page="lighting"] #pages{padding:0 26px 14px}
 @media(max-width:1240px){#page-lighting .lightCols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:860px){#page-lighting .lightCols{grid-template-columns:minmax(0,1fr)}#page-lighting .card{min-height:0}}
 
+
+/* v1.3.10: fixed-height effect list with its own scrollbar.
+   GravaStar fits exactly (7 rows); Dragon/Epo scroll inside the
+   list instead of stretching the card up under the top keyboard. */
+#page-lighting #fxGrid{height:306px;max-height:306px;overflow-y:auto;overflow-x:hidden;align-content:start;grid-auto-rows:36px;scrollbar-gutter:stable;padding-right:4px}
+#page-lighting #fxGrid::-webkit-scrollbar{width:8px}
+#page-lighting #fxGrid::-webkit-scrollbar-track{background:#101314}
+#page-lighting #fxGrid::-webkit-scrollbar-thumb{background:#2c3439;border-radius:4px}
+#page-lighting #fxGrid::-webkit-scrollbar-thumb:hover{background:#3d464d}
+
 /* v1.3.6: Key Remapping chic modern design from approved prototype 4.
    Scoped to the remap page only; every other section is untouched. */
 body[data-page="remap"]{background:#101314}
@@ -760,7 +770,7 @@ body[data-page="remap"] .otherKey{background:#101314}
  <div class="sideFoot"><span class="feedback" onclick="showPage('log')" title="Feedback">▣ <span id="feedbackTxt">Feedback</span></span><button id="langBtn" onclick="toggleLang()"></button><button id="collapseBtn" onclick="toggleSidebar()" title="Collapse / Expand"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg></button></div>
 </aside>
 <div id="main">
- <div id="topbar"><span class="dev">GravaStar Mercury K98 Pro</span><span id="appVer">v1.3.9</span><span class="wired" id="wiredWrap"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg><span class="connSeg" id="connSeg"><button id="connUSB" onclick="selectTransport('wired')">USB</button><button id="connDongle" onclick="selectTransport('2.4G')">2.4G</button></span><span id="wiredTxt"></span></span><span class="batt"><svg viewBox="0 0 34 18"><rect x="1" y="2" width="28" height="14" rx="3" fill="none" stroke="#8b9a9e" stroke-width="1.5"/><rect id="battFill" x="3" y="4" width="24" height="10" rx="1.5" fill="#37d67a"/><path d="M31.5 6v6" stroke="#8b9a9e" stroke-width="2.5" stroke-linecap="round"/><path d="M17 3.5 12.5 10h3L14 14.5 19.5 8h-3z" fill="#0b3d20"/></svg><span id="battTxt">--%</span></span><span style="color:#c9d2d4;cursor:pointer" onclick="showPage('settings')">⌄</span></div>
+ <div id="topbar"><span class="dev">GravaStar Mercury K98 Pro</span><span id="appVer">v1.3.10</span><span class="wired" id="wiredWrap"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg><span class="connSeg" id="connSeg"><button id="connUSB" onclick="selectTransport('wired')">USB</button><button id="connDongle" onclick="selectTransport('2.4G')">2.4G</button></span><span id="wiredTxt"></span></span><span class="batt"><svg viewBox="0 0 34 18"><rect x="1" y="2" width="28" height="14" rx="3" fill="none" stroke="#8b9a9e" stroke-width="1.5"/><rect id="battFill" x="3" y="4" width="24" height="10" rx="1.5" fill="#37d67a"/><path d="M31.5 6v6" stroke="#8b9a9e" stroke-width="2.5" stroke-linecap="round"/><path d="M17 3.5 12.5 10h3L14 14.5 19.5 8h-3z" fill="#0b3d20"/></svg><span id="battTxt">--%</span></span><span style="color:#c9d2d4;cursor:pointer" onclick="showPage('settings')">⌄</span></div>
  <div id="updateBar"><span id="updateBarTxt"></span><span class="spacer"></span><button id="updateBarBtn" onclick="call('downloadUpdate')"></button><button class="dismiss" onclick="dismissUpdateBar()" title="×">×</button></div>
  <div id="kbWrap"><div id="kbStage">
    <img id="kbBase" alt="">
