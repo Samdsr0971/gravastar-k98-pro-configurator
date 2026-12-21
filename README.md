@@ -1,3 +1,9 @@
+## v1.3.11 — آوردن کیبورد پایینی تا کف پنجره / Bottom palette keyboard brought down to the floor
+
+رضا عکس فرستاد که زیر کلیدهای پایینی خالی است و خواست کیبورد پایینی پایین بیاید. علت این بود که پنل به کف پنجره چسبیده بود ولی خود پالت ارتفاع ثابت ۳۵۰px داشت (شش ردیف ۵۰px) و بقیه‌ی فضا خالی می‌ماند. حالا پالت همه‌ی ارتفاع باقی‌مانده را می‌گیرد و شش ردیف Basic آن را مساوی تقسیم می‌کنند تا کیبورد پایینی تا کف پنجره کش بیاید و فضای خالی نماند؛ ردیف‌ها حداقل ۵۰px می‌مانند تا در پنجره‌ی کوتاه اسکرول شود. فقط صفحه‌ی Key Remapping تغییر کرده؛ تست روی کیبورد رضا لازم است.
+
+Reza's photo showed empty space under the bottom keys and he asked for the bottom keyboard to come down. The panel already reached the window floor but the palette kept its fixed 350px height (six 50px rows), leaving the rest empty. The palette now takes all remaining height and the six Basic rows share it equally, so the bottom keyboard stretches down to the floor with no empty space; rows keep a 50px minimum so short windows scroll instead. Only the Key Remapping page changed; Reza's keyboard test is still needed.
+
 ## v1.3.10 — اسکرول ثابت داخل لیست افکت‌های Lighting / Fixed scrollbar inside the Lighting effect list
 
 رضا گفت وقتی کشوی برند روی GravaStar است کادر عادی است، ولی روی Dragon لیست کش می‌آید و زیر کیبورد بالا می‌رود و خواست اسکرول داشته باشد و ثابت سر جایش بماند. علت این بود که لیست افکت‌ها سقف ارتفاع نداشت. حالا لیست ارتفاع ثابت دارد (هفت ردیف، اندازه‌ی خود GravaStar) و Dragon و Epo داخل همان کادر اسکرول می‌شوند؛ کارت و صفحه دیگر کش نمی‌آیند. فقط صفحه‌ی Lighting تغییر کرده؛ تست روی کیبورد رضا لازم است.
