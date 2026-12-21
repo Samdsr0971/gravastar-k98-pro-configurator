@@ -1,3 +1,9 @@
+## v1.3.8 — چسبیدن پنل پایینی Key Remapping به کف پنجره / Bottom Key Remapping panel stuck to the window floor
+
+عکس رضا از v1.3.7 فاصله‌ی خالی بزرگی زیر پنل پایینی نشان می‌داد؛ پنل Combos از فضای رزروشده زیر کیبورد کوتاه‌تر بود و هیچ بخشی فضای باقی‌مانده را پر نمی‌کرد. حالا ناحیه‌ی صفحه همه‌ی ارتفاع باقی‌مانده را می‌گیرد و پنل پایینی با آن کشیده می‌شود تا لبه‌ی پایینش دقیقاً به کف پنجره بچسبد و فاصله‌ای زیرش نماند. فقط صفحه‌ی Key Remapping تغییر کرده و بقیه‌ی بخش‌ها دست نخورده‌اند؛ تست روی کیبورد رضا لازم است.
+
+Reza's v1.3.7 photo showed a large empty gap under the bottom panel: the Combos panel is shorter than the space reserved under the keyboard and nothing grew to fill the rest. The page area now takes all remaining height and the bottom panel stretches with it, its bottom edge flush with the floor of the window and no gap underneath. Only the Key Remapping page changed; every other section is untouched. Reza's keyboard test is still needed.
+
 ## v1.3.7 — دیزاین Key Remapping پررنگ و قابل‌تشخیص / Key Remapping design, unmistakable
 
 عکس رضا از v1.3.6 تب‌های مربعی قدیمی را نشان می‌داد؛ فایل منتشرشده دیزاین را داشت ولی اسم EXE در همه‌ی نسخه‌ها یکی بود و فایل قدیمی اجرا شده بود. حالا صفحه‌ی Key Remapping دقیقاً با اندازه‌های Prototype 4 تأییدشده است: منوی کنار ۲۸۵ پیکسل با ردیف‌های ۵۸ پیکسلی گرد و سبز، پنل گردِ فاصله‌دار از لبه‌ها، تب‌ها و دکمه‌های قرصی بزرگ و کلیدهای گرد. شماره‌ی نسخه v1.3.7 بالای برنامه کنار اسم کیبورد دیده می‌شود تا نسخه‌ها اشتباه نشوند. بقیه‌ی بخش‌ها دست نخورده‌اند؛ تست روی کیبورد رضا لازم است.
