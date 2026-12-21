@@ -788,6 +788,26 @@ body[data-page="remap"] #palette.combosGrid{height:auto}
 body[data-page="remap"] #page-remap .card{flex:0 0 auto;margin-top:auto}
 body[data-page="remap"] #palette{flex:none}
 body[data-page="remap"] #palette.basicGrid{height:350px;grid-template-rows:repeat(6,50px)}
+
+/* Whole-page shrink for Key Remapping: when the window gets
+   smaller, the entire page (side menu, top keyboard, tabs and
+   bottom panel) scales down together by one factor instead of
+   only the top keyboard collapsing while the fixed-size bottom
+   panel rides up over it. The page is laid out at its design
+   size (1580x1080) and transformed to fit; fitRemapScale()
+   sets --remapScale from the real window size. Scoped to the
+   remap page only. */
+html:has(>body[data-page="remap"]){overflow:hidden}
+body[data-page="remap"]{--remapScale:1;width:calc(100vw/var(--remapScale));height:calc(100vh/var(--remapScale));transform:scale(var(--remapScale));transform-origin:top left}
+body[data-page="remap"] #kbStage{width:min(1250px,100%)}
+body[data-page="remap"] #sidebar{width:285px;min-width:285px}
+body[data-page="remap"].sideCollapsed #sidebar{width:64px;min-width:64px}
+body[data-page="remap"] #pages{padding:0 40px 0}
+body[data-page="remap"] #palSeg button{padding:0 34px;font-size:18px}
+body[data-page="remap"] .key{font-size:15px}
+body[data-page="remap"] .key.small{font-size:12px}
+body[data-page="remap"] .key.icon{font-size:17px}
+body[data-page="remap"] #tft{font-size:13px}
 </style></head><body>
 <aside id="sidebar">
  <div class="brand"><img id="brandLogo" alt=""><span>GravaStar</span></div>
@@ -955,7 +975,7 @@ function showPage(id){page=id;document.body.dataset.page=id;document.querySelect
  $('layerSeg').style.display=layers?'flex':'none';
  $('resetLayerBtn').style.display=layers?'':'none';
  $('resetAllBtn').style.display=layers?'':'none';
- $('tabsDivider').style.display=layers?'':'none';if(ST)buildKeyboard();refreshKbGlow();}
+ $('tabsDivider').style.display=layers?'':'none';fitRemapScale();if(ST)buildKeyboard();refreshKbGlow();}
 function segHTML(id,items,active){return `<div class="seg" id="${id}">`+items.map((x,i)=>`<button data-v="${i}" class="${i===active?'active':''}">${x}</button>`).join('')+'</div>'}
 function segWire(id,fn){const el=$(id);if(!el)return;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');fn(+b.dataset.v)})}
 function toggleHTML(id,label,checked){return `<div class="togRow"><b>${label}</b><label class="toggle"><input type="checkbox" id="${id}" ${checked?'checked':''}><i></i></label></div>`}
@@ -2510,6 +2530,9 @@ function buildAll(){
    const st=await call('getState');if(st.state){S=st.state;applyState()}});e.target.value=''};
  showPage(page);clock();if(displayDataUrl)setPreview(displayDataUrl,previewName);if(S)applyState();
 }
+function fitRemapScale(){const s=Math.min(1,window.innerWidth/1580,window.innerHeight/1080);
+ document.body.style.setProperty('--remapScale',s.toFixed(4))}
+window.addEventListener('resize',fitRemapScale);fitRemapScale();
 let winSaveT=null;
 window.addEventListener('resize',()=>{clearTimeout(winSaveT);winSaveT=setTimeout(()=>
  call('saveWindowSize',{w:window.outerWidth||window.innerWidth,h:window.outerHeight||window.innerHeight}),600)});
