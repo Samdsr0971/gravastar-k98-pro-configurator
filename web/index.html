@@ -858,6 +858,59 @@ body[data-page="remap"] #palSeg button{padding:0 34px;font-size:18px}
 body[data-page="remap"] #kbBase{display:block}
 body[data-page="remap"] #kbStage{background:transparent;border:0;border-radius:0;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
 body[data-page="remap"] #kbStage:after,body[data-page="remap"] #kbStage:before{content:none}
+
+/* Display / Profiles / Remap proportions from Reza's photos
+   (2026-12-21): Display Presets is the narrow left box and Custom
+   the wide right box, both the same height, with equal smaller
+   GIF tiles; Profiles is two large tall boxes side by side with
+   full-width rows; the Remap bottom panel is compact and sits
+   complete inside the window. Scoped to these three pages. */
+body[data-page="display"] #pages{padding:10px 22px 18px}
+body[data-page="display"] .dispWrap{width:min(660px,100%);margin:0 auto}
+body[data-page="display"] .previewFrame{padding:8px;border-radius:10px}
+body[data-page="display"] .knobPanel{width:64px}
+body[data-page="display"] .dispBtns{margin-top:14px;gap:12px}
+body[data-page="display"] .dispBtns .btn{width:118px;height:38px;padding:0;font-size:14px}
+body[data-page="display"] .dispCards{flex:1 1 auto;min-height:0;margin:54px 0 0;padding:18px;gap:16px;grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:stretch;overflow:hidden;background:#11171a;border:1px solid #272e33;border-radius:3px}
+body[data-page="display"] .dispCard{height:100%;min-height:0;padding:20px;background:#1a1f22;border:1px solid #272e33;border-radius:3px}
+body[data-page="display"] .dispCard h3{font-size:22px;margin-bottom:16px}
+body[data-page="display"] .gridTiles{gap:12px}
+body[data-page="display"] #presetTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-page="display"] #customTiles{grid-template-columns:repeat(5,minmax(0,1fr));align-content:start}
+body[data-page="display"] .tile{aspect-ratio:265/140;border-radius:2px}
+body[data-page="display"] #uploadTile .plus{font-size:20px}
+body[data-page="display"] #uploadTile .upName{font-size:13px}
+body[data-page="display"] #uploadTile .upRatio{font-size:10px}
+
+body[data-page="profiles"] #pages{flex:1 1 auto;min-height:0;display:flex;padding:18px 22px 22px;overflow:hidden}
+body[data-page="profiles"] #page-profiles.active{flex:1 1 auto;min-height:0;display:flex;background:transparent;border:0;padding:0}
+body[data-page="profiles"] #page-profiles>.row{flex:1 1 auto;min-height:0;width:100%;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:18px}
+body[data-page="profiles"] #page-profiles .card{flex:1 1 0!important;min-width:0;min-height:0;margin-bottom:0;padding:26px 28px;background:#0d1113;border:1px solid #232a2e;border-radius:3px;overflow-y:auto}
+body[data-page="profiles"] #page-profiles .card h3{font-size:22px;margin-bottom:0}
+body[data-page="profiles"] #page-profiles .card .btn{height:38px;padding:0 22px;background:#232a2e;border:1px solid #2c353a;border-radius:3px;font-size:14px}
+body[data-page="profiles"] #page-profiles .desc{font-size:15px;color:#d7dee0;margin:26px 0 0}
+body[data-page="profiles"] #profileRows{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
+body[data-page="profiles"] .profileRow{min-height:72px;margin:0;padding:0 22px;flex-wrap:nowrap;background:#171d20;border:1px solid #232a2e;border-radius:3px;font-size:15px}
+body[data-page="profiles"] .profileRow.active{background:#232a2e;border-color:#8b9a9e}
+body[data-page="profiles"] .profileRow .badge{background:transparent;color:#c3ff00;border:1px solid #c3ff00;border-radius:3px;padding:2px 8px;font-size:12px;font-weight:600}
+body[data-page="profiles"] .profileRow .icons{margin-left:auto;display:flex;gap:6px;letter-spacing:0}
+body[data-page="profiles"] #page-profiles .lbl{font-size:15px;color:#d7dee0;margin:26px 0 0!important}
+body[data-page="profiles"] #cloudRows{margin-top:20px}
+body[data-page="profiles"] .cloudRow{min-height:72px;margin-bottom:16px;padding:12px 18px;flex-wrap:nowrap;background:#171d20;border:1px solid #232a2e;border-radius:3px}
+body[data-page="profiles"] .cloudRow .cbtns{flex-wrap:nowrap}
+body[data-page="profiles"] .cloudRow .btn{height:38px;padding:0 18px;white-space:nowrap}
+
+body[data-page="remap"] #kbStage{width:min(1050px,100%)}
+body[data-page="remap"] #kbWrap{padding:6px 40px 0}
+body[data-page="remap"] #tabsBar{padding:10px 40px 8px}
+body[data-page="remap"] #tabsBar .seg button,body[data-page="remap"] #tabsBar .btn{height:40px}
+body[data-page="remap"] #pages{padding:0 32px 18px}
+body[data-page="remap"] #page-remap .card{flex:0 0 auto;margin-top:auto;padding:18px 22px;border:1px solid #272e33;border-radius:18px}
+body[data-page="remap"] #palSeg button{height:40px;padding:0 26px;font-size:16px}
+body[data-page="remap"] #palSearch{height:38px}
+body[data-page="remap"] #palette{margin-top:14px;max-height:288px}
+body[data-page="remap"] #palette.basicGrid{height:288px;grid-template-rows:repeat(6,42px);row-gap:7px}
+body[data-page="remap"] #palette.combosGrid{height:288px}
 </style></head><body>
 <aside id="sidebar">
  <div class="brand"><img id="brandLogo" alt=""><span>GravaStar</span></div>
