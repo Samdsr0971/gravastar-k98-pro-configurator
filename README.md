@@ -1,3 +1,9 @@
+## v1.3.7 — دیزاین Key Remapping پررنگ و قابل‌تشخیص / Key Remapping design, unmistakable
+
+عکس رضا از v1.3.6 تب‌های مربعی قدیمی را نشان می‌داد؛ فایل منتشرشده دیزاین را داشت ولی اسم EXE در همه‌ی نسخه‌ها یکی بود و فایل قدیمی اجرا شده بود. حالا صفحه‌ی Key Remapping دقیقاً با اندازه‌های Prototype 4 تأییدشده است: منوی کنار ۲۸۵ پیکسل با ردیف‌های ۵۸ پیکسلی گرد و سبز، پنل گردِ فاصله‌دار از لبه‌ها، تب‌ها و دکمه‌های قرصی بزرگ و کلیدهای گرد. شماره‌ی نسخه v1.3.7 بالای برنامه کنار اسم کیبورد دیده می‌شود تا نسخه‌ها اشتباه نشوند. بقیه‌ی بخش‌ها دست نخورده‌اند؛ تست روی کیبورد رضا لازم است.
+
+Reza's v1.3.6 photo showed the old square tabs: the published file did contain the design, but every version shares one EXE name and an older file was run. Key Remapping now uses the approved Prototype 4 measurements outright: 285px side menu with 58px rounded rows and lime active item, inset rounded panel, large pill tabs/buttons and rounded keys. The v1.3.7 badge sits beside the keyboard name at the top so builds cannot be mixed up. Every other section is untouched; Reza's keyboard test is still needed.
+
 ## v1.3.6 — دیزاین شیک Key Remapping / Chic Key Remapping design
 
 فقط صفحه‌ی Key Remapping طبق Prototype 4 تأییدشده‌ی رضا شد: پس‌زمینه‌ی تیره با نور سبز ملایم بالا، منوی کنار وصل با آیتم فعال گرد و سبز لایمویی، تب‌های Basic تا Combos و دکمه‌های Win/Mac و لایه‌ها و Reset به شکل قرصی، جستجوی گرد، پنل شیشه‌ای با گوشه‌های گرد و کلیدهای پالت گرد که کلید انتخاب‌شده نور سبز دارد. چیدمان مرتب ماشین‌حساب و ناوبری و ارتفاع ثابت باکس Basic حفظ شد و بقیه‌ی بخش‌ها دست نخورده‌اند. تست روی کیبورد رضا هنوز لازم است؛ ادامه‌ی کار فردا با رضا.
