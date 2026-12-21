@@ -1,3 +1,9 @@
+## v1.0.0 — شروع دوباره‌ی شماره‌گذاری از یک / Version numbering reset to 1
+
+رضا خواست شماره‌ی نسخه از یک شروع شود و فقط همین یک Release بماند، انگار برنامه تازه ساخته شده؛ سورس اصلی دست نخورده است. نشان نسخه بالای برنامه، عنوان پنجره و نسخه‌ی فایل EXE حالا v1.0.0 است و همه‌ی دیزاین‌های تأییدشده‌ی قبلی (Lighting فابریک، Key Remapping شیک با کیبورد پایینی چسبیده به کف و اسکرول ثابت لیست افکت‌ها) سر جایشان هستند. تست روی کیبورد رضا لازم است.
+
+Reza asked for the version numbering to start again from 1 with only this one Release kept, as if the program were freshly made; the original source is untouched. The version badge at the top of the app, the window title and the EXE file version now read v1.0.0, and every approved design so far (factory Lighting, chic Key Remapping with the bottom keyboard on the window floor, fixed scrollbar in the effect list) is still in place. Reza's keyboard test is still needed.
+
 ## v1.3.12 — کیبورد پایینی با همان سایز قبلی، آورده‌شده تا کف / Bottom keyboard same size, brought down to the floor
 
 رضا نمونه را تأیید کرد: کیبورد پایینی با همان سایز قبلی بلند شود و پایین بیاید، انگار با دست برداشته و روی کف پنجره گذاشته شده؛ کلیدها کش نیایند. حالا پالت به اندازه‌ی ثابت قبلی برگشته (شش ردیف ۵۰px) و کل پنل به کف پنجره چسبیده؛ فضای اضافه بالای پنل و هم‌رنگ زمینه است. فقط صفحه‌ی Key Remapping تغییر کرده؛ تست روی کیبورد رضا لازم است.
