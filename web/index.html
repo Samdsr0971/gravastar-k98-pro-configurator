@@ -911,6 +911,21 @@ body[data-page="remap"] #palSearch{height:38px}
 body[data-page="remap"] #palette{margin-top:14px;max-height:288px}
 body[data-page="remap"] #palette.basicGrid{height:288px;grid-template-rows:repeat(6,42px);row-gap:7px}
 body[data-page="remap"] #palette.combosGrid{height:288px}
+
+/* Remap palette tabs + numpad labels (2026-12-21): only the Basic
+   palette had a fixed height, so Controls/Lighting/Mouse/Macro
+   made the card shorter and margin-top:auto dropped the whole
+   panel to the floor with its labels low. Every tab now keeps
+   the Basic height and its tiles start at the top, so the panel
+   stays exactly where Basic puts it. Numpad Enter/+/- legends
+   (top keyboard and Basic palette) are smaller, narrower and
+   centred in their keys. Scoped to remap only. */
+body[data-page="remap"] #palette{height:288px;max-height:288px;align-content:start}
+body[data-page="remap"] #palette.basicGrid .pkey[title="+"],
+body[data-page="remap"] #palette.basicGrid .pkey[title="-"]{font-size:11px;letter-spacing:-.3px;justify-content:center;padding:0}
+body[data-page="remap"] #palette.basicGrid .pkey.numEnter{font-size:10px;letter-spacing:-.3px;justify-content:center;padding:0}
+body[data-page="remap"] .key.numKey{font-size:11px;letter-spacing:-.3px}
+body[data-page="remap"] .key.numEnterKey{font-size:10px;letter-spacing:-.3px}
 </style></head><body>
 <aside id="sidebar">
  <div class="brand"><img id="brandLogo" alt=""><span>GravaStar</span></div>
@@ -1158,7 +1173,7 @@ function buildKeyboard(){
    if(+r===1&&(k.Label==='-'||k.Label==='/')&&layer===0)label=k.Label;
    if(+r===5&&k.Label==='.'&&layer===0)label='.';
    if(k.Label==='Shift')shiftSeen=true;
-   const cls=label.length>4?' small':(label.length===1&&label.charCodeAt(0)>0x2000?' icon':'');
+   const cls=(label.length>4?' small':(label.length===1&&label.charCodeAt(0)>0x2000?' icon':''))+(k.ID>=78&&k.ID<=94&&(k.Label==='+'||k.Label==='-')?' numKey':k.ID>=78&&k.ID<=94&&k.Label==='Ent'?' numEnterKey':'');
    const cx=(left+(x+k.Units/2)*uw).toFixed(1),cy=(top+(+r+(tall?1:.5))*rh).toFixed(1);
    html+=`<div class="key${cls} ${k.ID===selKey&&page!=='lighting'&&page!=='advanced'?'sel':''}" data-id="${k.ID}" data-cx="${cx}" data-cy="${cy}" style="left:${left+x*uw+0.18}%;top:${top+r*rh+0.5}%;width:${k.Units*uw-0.36}%;height:${rh*(tall?2:1)-1}%">${label}</div>`;
    x+=k.Units;
