@@ -1,3 +1,9 @@
+## v1.3.12 — کیبورد پایینی با همان سایز قبلی، آورده‌شده تا کف / Bottom keyboard same size, brought down to the floor
+
+رضا نمونه را تأیید کرد: کیبورد پایینی با همان سایز قبلی بلند شود و پایین بیاید، انگار با دست برداشته و روی کف پنجره گذاشته شده؛ کلیدها کش نیایند. حالا پالت به اندازه‌ی ثابت قبلی برگشته (شش ردیف ۵۰px) و کل پنل به کف پنجره چسبیده؛ فضای اضافه بالای پنل و هم‌رنگ زمینه است. فقط صفحه‌ی Key Remapping تغییر کرده؛ تست روی کیبورد رضا لازم است.
+
+Reza approved the sample: lift the bottom keyboard at its original size and bring it down to the window floor, keys not stretched. The palette is back to its fixed size (six 50px rows) and the whole panel sits on the floor, spare space above it on the same flat background. Only the Key Remapping page changed; Reza's keyboard test is still needed.
+
 ## v1.3.11 — آوردن کیبورد پایینی تا کف پنجره / Bottom palette keyboard brought down to the floor
 
 رضا عکس فرستاد که زیر کلیدهای پایینی خالی است و خواست کیبورد پایینی پایین بیاید. علت این بود که پنل به کف پنجره چسبیده بود ولی خود پالت ارتفاع ثابت ۳۵۰px داشت (شش ردیف ۵۰px) و بقیه‌ی فضا خالی می‌ماند. حالا پالت همه‌ی ارتفاع باقی‌مانده را می‌گیرد و شش ردیف Basic آن را مساوی تقسیم می‌کنند تا کیبورد پایینی تا کف پنجره کش بیاید و فضای خالی نماند؛ ردیف‌ها حداقل ۵۰px می‌مانند تا در پنجره‌ی کوتاه اسکرول شود. فقط صفحه‌ی Key Remapping تغییر کرده؛ تست روی کیبورد رضا لازم است.
